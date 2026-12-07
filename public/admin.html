@@ -316,10 +316,13 @@
             const url = editId ? `/api/products/${editId}` : '/api/products';
             const method = editId ? 'PUT' : 'POST';
 
-            const res = await fetch(url, {
-                method: method,
-                body: formData
-            });
+           const res = await fetch(url, {
+  method: method,
+  headers: {
+    'x-admin-token': localStorage.getItem('adminToken') || ''
+  },
+  body: formData
+});
 
             const data = await res.json();
             if (data.success) {
@@ -358,19 +361,29 @@
             if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
 
             const res = await fetch(`/api/products/${id}`, {
-                method: 'DELETE'
-            });
+  method: 'DELETE',
+  headers: {
+    'x-admin-token': localStorage.getItem('adminToken') || ''
+  }
+});
             const data = await res.json();
             if (data.success) {
                 loadAdminProducts();
             }
         }
 
-        async function loadOrders() {
-            const res = await fetch('/api/orders');
-            const orders = await res.json();
-            const tbody = document.getElementById('adminOrderList');
+        const res = await fetch('/api/orders', {
+  headers: {
+    'x-admin-token': localStorage.getItem('adminToken') || ''
+  }
+});
+const orders = await res.json();
+const tbody = document.getElementById('adminOrderList');
 
+if (!Array.isArray(orders) || orders.length === 0) {
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
+  return;
+}
             if (orders.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
                 return;
