@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কন্ট্রোল প্যানেল | Gadget Cargo BD</title>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --orange: #f97316;
+            --orange-dark: #ea580c;
+            --bg: #f1f5f9;
+            --white: #ffffff;
+            --red: #dc2626;
+            --blue: #2563eb;
+            --border: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: var(--bg); color: var(--navy); }
+
+        .admin-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-header h1 { font-size: 20px; }
+        .admin-header h1 span { color: var(--orange); }
+
+        .admin-header a {
+            background: var(--orange);
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        .box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .box h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .btn-submit:hover { background: var(--orange-dark); }
+
+        .btn-cancel {
+            width: 100%;
+            background: #64748b;
+            color: var(--white);
+            border: none;
+            padding: 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            display: none;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background: #f8fafc; font-weight: 700; }
+
+        .thumb { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
+
+        .action-btns { display: flex; gap: 6px; }
+        .btn-edit {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-delete {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <body>
+    <div id="adminLockOverlay" style="position:fixed; inset:0; background:#0f172a; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:#ffffff; width:100%; max-width:360px; padding:28px; border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,0.3); text-align:center;">
+            <h2 style="margin:0 0 8px; color:#0f172a;">Gadget Cargo BD</h2>
+            <p style="margin:0 0 18px; font-size:14px; color:#64748b;">কন্ট্রোল প্যানেল খুলতে পাসওয়ার্ড দিন</p>
+            <input type="password" id="adminPassField" placeholder="পাসওয়ার্ড লিখুন"
+                style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:15px;"
+                onkeydown="if(event.key==='Enter') verifyAdminLogin()">
+            <button onclick="verifyAdminLogin()"
+                style="width:100%; padding:12px; background:#ea580c; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer;">
+                প্রবেশ করুন
+            </button>
+            <p id="adminLoginErr" style="color:#dc2626; font-size:13px; margin-top:10px;"></p>
+        </div>
+    </div>
+    <header class="admin-header">
+    <header class="admin-header">
+        <h1>Gadget <span>Cargo BD</span> — কন্ট্রোল প্যানেল</h1>
+        <a href="index.html">ওয়েবসাইট দেখুন &rarr;</a>
+    </header>
+
+    <div class="container">
+        <!-- বাম পাশে পণ্য যোগ / এডিট ফর্ম -->
+        <div class="box">
+            <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+            <form id="productForm" enctype="multipart/form-data">
+                <input type="hidden" id="editId">
+
+                <div class="form-group">
+                    <label>পণ্যের নাম *</label>
+                    <input type="text" id="pName" placeholder="যেমন: Smart Watch Ultra" required>
+                </div>
+
+                <div class="form-group">
+                    <label>দাম (৳) *</label>
+                    <input type="number" id="pPrice" placeholder="যেমন: 1850" required>
+                </div>
+
+                <div class="form-group">
+                    <label>পণ্যের বিবরণ</label>
+                    <textarea id="pDesc" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ বা ওয়ারেন্টি..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label id="imgLabel">পণ্যের ছবি *</label>
+                    <input type="file" id="pImage" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">পণ্য আপলোড করুন</button>
+                <button type="button" class="btn-cancel" id="cancelBtn" onclick="resetForm()">এডিট বাতিল করুন</button>
+            </form>
+        </div>
+
+        <!-- ডান পাশে আপলোড করা পণ্যের তালিকা -->
+        <div class="box">
+            <h2>সব পণ্য (Edit / Delete / দাম পরিবর্তন)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ছবি</th>
+                            <th>নাম</th>
+                            <th>দাম</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- কাস্টমার অর্ডার লিস্ট সেকশন -->
+    <div style="max-width:1200px; margin: 20px auto 50px; padding: 0 5%;">
+        <div class="box">
+            <h2>কাস্টমার অর্ডার তালিকা (Customer Orders)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>তারিখ</th>
+                            <th>কাস্টমার তথ্য</th>
+                            <th>পণ্য ও দাম</th>
+                            <th>পেমেন্ট ও TrxID</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrderList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getAuthHeaders(extra = {}) {
+            return {
+                ...extra,
+                'x-admin-token': sessionStorage.getItem('gc_admin_token') || ''
+            };
+        }
+
+        async function verifyAdminLogin() {
+            const password = document.getElementById('adminPassField').value.trim();
+            const errBox = document.getElementById('adminLoginErr');
+            errBox.innerText = '';
+
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                sessionStorage.setItem('gc_admin_token', data.token);
+                document.getElementById('adminLockOverlay').style.display = 'none';
+                location.reload();
+            } else {
+                errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
+            }
+        }
+
+        if (sessionStorage.getItem('gc_admin_token')) {
+            document.getElementById('adminLockOverlay').style.display = 'none';
+        }
+
+               let productsCache = [];
+
+        async function loadAdminProducts() {
+            const res = await fetch('/api/products');
+            productsCache = await res.json();
+            const tbody = document.getElementById('adminProductList');
+
+            if (productsCache.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">কোনো পণ্য নেই</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = productsCache.map(p => `
+                <tr>
+                    <td><img src="${p.image}" alt="${p.name}" class="thumb"></td>
+                    <td>
+                        <strong>${p.name}</strong><br>
+                        <small style="color:#64748b;">${p.description || ''}</small>
+                    </td>
+                    <td><strong>৳ ${p.price}</strong></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-edit" onclick="startEdit('${p.id}')">Edit</button>
+                            <button class="btn-delete" onclick="deleteProduct('${p.id}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const editId = document.getElementById('editId').value;
+            const name = document.getElementById('pName').value.trim();
+            const price = document.getElementById('pPrice').value.trim();
+            const description = document.getElementById('pDesc').value.trim();
+            const imageFile = document.getElementById('pImage').files[0];
+
+            if (!editId && !imageFile) {
+                alert('নতুন পণ্যের জন্য একটি ছবি সিলেক্ট করুন!');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('price', price);
+            formData.append('description', description);
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            const url = editId ? `/api/products/${editId}` : '/api/products';
+            const method = editId ? 'PUT' : 'POST';
+
+            const res = await fetch(url, {
+                method: method,
+                body: formData
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
+                resetForm();
+                loadAdminProducts();
+            }
+        });
+
+        function startEdit(id) {
+            const p = productsCache.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('editId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pDesc').value = p.description || '';
+            document.getElementById('pImage').value = '';
+
+            document.getElementById('formTitle').innerText = 'পণ্য ও দাম এডিট করুন';
+            document.getElementById('imgLabel').innerText = 'নতুন ছবি (না দিলে আগের ছবি থাকবে)';
+            document.getElementById('submitBtn').innerText = 'পরিবর্তন সেভ করুন';
+            document.getElementById('cancelBtn').style.display = 'block';
+        }
+
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('formTitle').innerText = 'নতুন পণ্য যোগ করুন';
+            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি *';
+            document.getElementById('submitBtn').innerText = 'পণ্য আপলোড করুন';
+            document.getElementById('cancelBtn').style.display = 'none';
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
+
+            const res = await fetch(`/api/products/${id}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (data.success) {
+                loadAdminProducts();
+            }
+        }
+
+        async function loadOrders() {
+            const res = await fetch('/api/orders');
+            const orders = await res.json();
+            const tbody = document.getElementById('adminOrderList');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(o => `
+                <tr>
+                    <td><small>${o.date}</small></td>
+                    <td>
+                        <strong>${o.customerName}</strong><br>
+                        ফোন: <a href="tel:${o.customerPhone}">${o.customerPhone}</a><br>
+                        <small style="color:#475569;">${o.address}</small>
+                    </td>
+                    <td>
+                        <strong>${o.productName}</strong><br>
+                        <span style="color:#f97316; font-weight:700;">৳ ${o.price}</span>
+                    </td>
+                    <td>
+                        <strong>${o.paymentMethod}</strong><br>
+                        ${o.paymentMethod !== 'Cash on Delivery' ? `<small>নম্বর: ${o.senderNumber}<br>TrxID: <b>${o.trxId}</b></small>` : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>'}
+                    </td>
+                    <td>
+                        <button class="btn-delete" onclick="deleteOrder('${o.id}')">মুছুন</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('এই অর্ডারটি তালিকা থেকে মুছে ফেলবেন?')) return;
+            await fetch(`/api/orders/${id}`, { method: 'DELETE' });
+            loadOrders();
+        }
+
+        loadAdminProducts();
+        loadOrders();
+    </script>
+</body>
+</html>

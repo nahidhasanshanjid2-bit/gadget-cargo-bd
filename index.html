@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Cargo BD | সেরা গ্যাজেট শপ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <span>সারাদেশে দ্রুত হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা!</span>
+        <span>হটলাইন: 01700-000000</span>
+    </div>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Gadget <span>Cargo BD</span></a>
+
+            <div class="search-bar">
+                <input type="text" id="searchBox" placeholder="স্মার্টওয়াচ, ইয়ারবাড, চার্জার খুঁজুন..." onkeyup="searchProduct()">
+                <button onclick="searchProduct()">খুঁজুন</button>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">হোম</a>
+                <a href="#products-section">সব গ্যাজেট</a>
+                <a href="admin.html" class="admin-btn">কন্ট্রোল প্যানেল</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <span class="hero-badge">Gadget Cargo BD</span>
+            <h1>আধুনিক সব স্মার্ট গ্যাজেট এখন এক ঠিকানায়</h1>
+            <p>সেরা মানের ওয়ারেন্টিযুক্ত গ্যাজেট কিনুন সাশ্রয়ী দামে, সরাসরি আপনার দরজায়।</p>
+            <a href="#products-section" class="hero-cta">এখনই কিনুন</a>
+        </div>
+    </section>
+
+    <main id="products-section" class="main-container">
+        <div class="section-header">
+            <h2>আমাদের গ্যাজেটসমূহ</h2>
+            <span id="productCount" class="count-badge">0 টি পণ্য</span>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+        <h3>Gadget <span>Cargo BD</span></h3>
+        <p>বিশ্বস্ত অনলাইন গ্যাজেট শপ | সারা বাংলাদেশে ডেলিভারি সুবিধা।</p>
+        <p class="copyright">&copy; 2026 Gadget Cargo BD</p>
+    </footer>
+
+    <!-- অর্ডার পপআপ -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>অর্ডার সম্পন্ন করুন</h3>
+            <p id="modalProductName" class="selected-title"></p>
+            <p id="modalProductPrice" class="selected-price"></p>
+
+            <input type="text" id="custName" placeholder="আপনার পূর্ণ নাম *">
+            <input type="text" id="custPhone" placeholder="মোবাইল নম্বর (যেমন: 01700000000) *">
+            <textarea id="custAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা (জেলা, থানা, এলাকা) *"></textarea>
+
+            <label style="font-size:13px; font-weight:700; margin-top:4px;">পেমেন্ট পদ্ধতি বেছে নিন:</label>
+            <select id="paymentMethod" onchange="togglePaymentBox()" style="padding:10px; border:1px solid #cbd5e1; border-radius:6px;">
+                <option value="Cash on Delivery">Cash on Delivery (পণ্য হাতে পেয়ে টাকা)</option>
+                <option value="bKash">bKash (বিকাশ সেন্ড মানি)</option>
+                <option value="Nagad">Nagad (নগদ সেন্ড মানি)</option>
+            </select>
+
+            <div id="mobileBankingBox" style="display:none; background:#fff7ed; border:1px solid #fdba74; padding:10px; border-radius:6px; font-size:13px;">
+                <p style="color:#9a3412; font-weight:700; margin-bottom:5px;">
+                    নিচের নম্বরে Send Money করুন:<br>
+                    bKash / Nagad Personal: <span style="font-size:15px; color:#ea580c;">01827380488</span>
+                </p>
+                <input type="text" id="senderNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন *" style="margin-bottom:6px;">
+                <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন *">
+            </div>
+
+            <button class="confirm-btn" onclick="confirmOrder()">অর্ডার কনফার্ম করুন</button>
+        </div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let selectedProduct = null;
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/products');
+                allProducts = await res.json();
+                renderProducts(allProducts);
+            } catch (err) {
+                console.error('পণ্য লোড করতে সমস্যা হয়েছে:', err);
+            }
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productGrid');
+            const countBadge = document.getElementById('productCount');
+            countBadge.innerText = `${list.length} টি পণ্য`;
+
+            if (!list || list.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1 / -1; text-align:center; padding:30px; color:#64748b;">কোনো পণ্য পাওয়া যায়নি</p>';
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <div class="product-card">
+                    <img src="${p.image}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">${p.name}</h3>
+                        <p class="product-desc">${p.description || ''}</p>
+                        <div class="product-bottom">
+                            <span class="product-price">৳ ${p.price}</span>
+                            <button class="order-btn" onclick="openOrderModal('${p.id}')">অর্ডার করুন</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchProduct() {
+            const q = document.getElementById('searchBox').value.trim().toLowerCase();
+            const filtered = allProducts.filter(p =>
+                (p.name && p.name.toLowerCase().includes(q)) ||
+                (p.description && p.description.toLowerCase().includes(q))
+            );
+            renderProducts(filtered);
+        }
+
+        function openOrderModal(id) {
+            selectedProduct = allProducts.find(item => item.id === id);
+            if (!selectedProduct) return;
+
+            document.getElementById('modalProductName').innerText = selectedProduct.name;
+            document.getElementById('modalProductPrice').innerText = `দাম: ৳ ${selectedProduct.price}`;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('custAddress').value = '';
+            document.getElementById('senderNumber').value = '';
+            document.getElementById('trxId').value = '';
+            document.getElementById('paymentMethod').value = 'Cash on Delivery';
+            togglePaymentBox();
+        }
+
+        function togglePaymentBox() {
+            const method = document.getElementById('paymentMethod').value;
+            const box = document.getElementById('mobileBankingBox');
+            box.style.display = (method === 'bKash' || method === 'Nagad') ? 'block' : 'none';
+        }
+
+        async function confirmOrder() {
+            if (!selectedProduct) return;
+
+            const customerName = document.getElementById('custName').value.trim();
+            const customerPhone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+            const trxId = document.getElementById('trxId').value.trim();
+
+            if (!customerName || !customerPhone || !address) {
+                alert('দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!');
+                return;
+            }
+
+            if ((paymentMethod === 'bKash' || paymentMethod === 'Nagad') && (!senderNumber || !trxId)) {
+                alert('bKash/Nagad-এর জন্য সেন্ডার নম্বর এবং Transaction ID (TrxID) আবশ্যক!');
+                return;
+            }
+
+            const orderPayload = {
+                productId: selectedProduct.id,
+                productName: selectedProduct.name,
+                price: selectedProduct.price,
+                customerName,
+                customerPhone,
+                address,
+                paymentMethod,
+                senderNumber,
+                trxId,
+                date: new Date().toLocaleString('bn-BD')
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderPayload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! ধন্যবাদ।');
+                    closeModal();
+                } else {
+                    alert('অর্ডার পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।');
+            }
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>
