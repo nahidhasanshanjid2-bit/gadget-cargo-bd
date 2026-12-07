@@ -135,12 +135,11 @@
     </style>
 </head>
 <body>
-    <body>
     <div id="adminLockOverlay" style="position:fixed; inset:0; background:#0f172a; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px;">
         <div style="background:#ffffff; width:100%; max-width:360px; padding:28px; border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,0.3); text-align:center;">
             <h2 style="margin:0 0 8px; color:#0f172a;">Gadget Cargo BD</h2>
-            <p style="margin:0 0 18px; font-size:14px; color:#64748b;">কন্ট্রোল প্যানেল খুলতে পাসওয়ার্ড দিন</p>
-            <input type="password" id="adminPassField" placeholder="পাসওয়ার্ড লিখুন"
+            <p style="margin:0 0 18px; font-size:14px; color:#64748b;">কন্ট্রোল প্যানেল খুলতে পাসওয়ার্ড দিন</p>
+            <input type="password" id="adminPassField" placeholder="পাসওয়ার্ড লিখুন"
                 style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:15px;"
                 onkeydown="if(event.key==='Enter') verifyAdminLogin()">
             <button onclick="verifyAdminLogin()"
@@ -150,10 +149,10 @@
             <p id="adminLoginErr" style="color:#dc2626; font-size:13px; margin-top:10px;"></p>
         </div>
     </div>
-    <header class="admin-header">
+
     <header class="admin-header">
         <h1>Gadget <span>Cargo BD</span> — কন্ট্রোল প্যানেল</h1>
-        <a href="index.html">ওয়েবসাইট দেখুন &rarr;</a>
+        <a href="index.html">ওয়েবসাইট দেখুন &rarr;</a>
     </header>
 
     <div class="container">
@@ -175,7 +174,7 @@
 
                 <div class="form-group">
                     <label>পণ্যের বিবরণ</label>
-                    <textarea id="pDesc" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ বা ওয়ারেন্টি..."></textarea>
+                    <textarea id="pDesc" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ বা ওয়ারেন্টি..."></textarea>
                 </div>
 
                 <div class="form-group">
@@ -253,7 +252,7 @@
                 document.getElementById('adminLockOverlay').style.display = 'none';
                 location.reload();
             } else {
-                errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
+                errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
             }
         }
 
@@ -261,7 +260,7 @@
             document.getElementById('adminLockOverlay').style.display = 'none';
         }
 
-               let productsCache = [];
+        let productsCache = [];
 
         async function loadAdminProducts() {
             const res = await fetch('/api/products');
@@ -316,19 +315,19 @@
             const url = editId ? `/api/products/${editId}` : '/api/products';
             const method = editId ? 'PUT' : 'POST';
 
-           const res = await fetch(url, {
-  method: method,
-  headers: {
-    'x-admin-token': localStorage.getItem('adminToken') || ''
-  },
-  body: formData
-});
+            const res = await fetch(url, {
+                method: method,
+                headers: getAuthHeaders(),
+                body: formData
+            });
 
             const data = await res.json();
             if (data.success) {
-                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
+                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
                 resetForm();
                 loadAdminProducts();
+            } else {
+                alert(data.message || 'পণ্য সেভ করা যায়নি!');
             }
         });
 
@@ -361,30 +360,25 @@
             if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
 
             const res = await fetch(`/api/products/${id}`, {
-  method: 'DELETE',
-  headers: {
-    'x-admin-token': localStorage.getItem('adminToken') || ''
-  }
-});
+                method: 'DELETE',
+                headers: getAuthHeaders()
+            });
             const data = await res.json();
             if (data.success) {
                 loadAdminProducts();
+            } else {
+                alert(data.message || 'পণ্য ডিলিট করা যায়নি!');
             }
         }
 
-        const res = await fetch('/api/orders', {
-  headers: {
-    'x-admin-token': localStorage.getItem('adminToken') || ''
-  }
-});
-const orders = await res.json();
-const tbody = document.getElementById('adminOrderList');
+        async function loadOrders() {
+            const res = await fetch('/api/orders', {
+                headers: getAuthHeaders()
+            });
+            const orders = await res.json();
+            const tbody = document.getElementById('adminOrderList');
 
-if (!Array.isArray(orders) || orders.length === 0) {
-  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
-  return;
-}
-            if (orders.length === 0) {
+            if (!Array.isArray(orders) || orders.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
                 return;
             }
@@ -403,7 +397,7 @@ if (!Array.isArray(orders) || orders.length === 0) {
                     </td>
                     <td>
                         <strong>${o.paymentMethod}</strong><br>
-                        ${o.paymentMethod !== 'Cash on Delivery' ? `<small>নম্বর: ${o.senderNumber}<br>TrxID: <b>${o.trxId}</b></small>` : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>'}
+                        ${o.paymentMethod !== 'Cash on Delivery' ? `<small>নম্বর: ${o.senderNumber}<br>TrxID: <b>${o.trxId}</b></small>` : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>'}
                     </td>
                     <td>
                         <button class="btn-delete" onclick="deleteOrder('${o.id}')">মুছুন</button>
@@ -414,7 +408,10 @@ if (!Array.isArray(orders) || orders.length === 0) {
 
         async function deleteOrder(id) {
             if (!confirm('এই অর্ডারটি তালিকা থেকে মুছে ফেলবেন?')) return;
-            await fetch(`/api/orders/${id}`, { method: 'DELETE' });
+            await fetch(`/api/orders/${id}`, {
+                method: 'DELETE',
+                headers: getAuthHeaders()
+            });
             loadOrders();
         }
 
