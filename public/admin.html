@@ -13,6 +13,8 @@
             --white: #ffffff;
             --red: #dc2626;
             --blue: #2563eb;
+            --green: #16a34a;
+            --slate: #64748b;
             --border: #cbd5e1;
         }
 
@@ -43,9 +45,15 @@
             font-size: 14px;
         }
 
+        .section-wrap {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 5%;
+        }
+
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 24px auto;
             padding: 0 5%;
             display: grid;
             grid-template-columns: 1fr 2fr;
@@ -72,12 +80,13 @@
 
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-        .form-group input, .form-group textarea {
+        .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 9px 12px;
             border: 1px solid var(--border);
             border-radius: 6px;
             outline: none;
+            background: #fff;
         }
 
         .btn-submit {
@@ -96,7 +105,7 @@
 
         .btn-cancel {
             width: 100%;
-            background: #64748b;
+            background: var(--slate);
             color: var(--white);
             border: none;
             padding: 9px;
@@ -107,13 +116,184 @@
             display: none;
         }
 
+        /* ডেলিভারি চার্জ বার */
+        .delivery-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .delivery-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .delivery-controls input {
+            width: 130px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .btn-save-charge {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-free-charge {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ছবি রিসাইজ/ক্রপ বক্স */
+        .crop-box {
+            display: none;
+            border: 1px dashed var(--border);
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .crop-stage-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        #cropCanvas {
+            width: 220px;
+            height: 220px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .slider-row {
+            margin-bottom: 8px;
+        }
+
+        .slider-row label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .slider-row input[type="range"] {
+            width: 100%;
+            padding: 0;
+        }
+
+        .btn-add-cropped {
+            width: 100%;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* সিলেক্টেড ছবির প্রিভিউ গ্যালারি */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .preview-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px;
+            background: #f8fafc;
+            text-align: center;
+            position: relative;
+        }
+
+        .preview-card.is-main {
+            border: 2px solid var(--orange);
+            background: #fff7ed;
+        }
+
+        .preview-card img {
+            width: 100%;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .main-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            background: var(--orange);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .mini-actions {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+        }
+
+        .mini-btn {
+            border: none;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-set-main {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .btn-remove-img {
+            background: var(--red);
+            color: #fff;
+        }
+
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; vertical-align: top; }
         th { background: #f8fafc; font-weight: 700; }
 
-        .thumb { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
+        .thumb { width: 58px; height: 58px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
+        .photo-count-tag {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 11px;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
 
-        .action-btns { display: flex; gap: 6px; }
+        .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
         .btn-edit {
             background: var(--blue);
             color: white;
@@ -131,6 +311,46 @@
             border-radius: 5px;
             cursor: pointer;
             font-size: 12px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .st-Pending { background: #fef3c7; color: #b45309; }
+        .st-Delivered { background: #dcfce7; color: #15803d; }
+        .st-Rejected { background: #fee2e2; color: #b91c1c; }
+        .st-Cancelled { background: #e2e8f0; color: #334155; }
+
+        .status-update-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .status-update-row select {
+            padding: 5px 8px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .btn-status-save {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -155,6 +375,21 @@
         <a href="index.html">ওয়েবসাইট দেখুন &rarr;</a>
     </header>
 
+    <!-- ডেলিভারি চার্জ সেটিংস -->
+    <div class="section-wrap">
+        <div class="box delivery-bar">
+            <div>
+                <h2 style="border:none; margin:0 0 4px; padding:0;">ডেলিভারি চার্জ সেটিংস</h2>
+                <small style="color:#64748b;">বর্তমান চার্জ: <strong id="currentChargeText">৳ 120</strong> (0 দিলে ফ্রি ডেলিভারি হবে)</small>
+            </div>
+            <div class="delivery-controls">
+                <input type="number" id="deliveryChargeInput" min="0" placeholder="120">
+                <button type="button" class="btn-save-charge" onclick="saveDeliveryCharge()">সেভ করুন</button>
+                <button type="button" class="btn-free-charge" onclick="setFreeDelivery()">ফ্রি ডেলিভারি (৳0)</button>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <!-- বাম পাশে পণ্য যোগ / এডিট ফর্ম -->
         <div class="box">
@@ -178,9 +413,33 @@
                 </div>
 
                 <div class="form-group">
-                    <label id="imgLabel">পণ্যের ছবি *</label>
-                    <input type="file" id="pImage" accept="image/*">
+                    <label id="imgLabel">পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *</label>
+                    <input type="file" id="pImage" accept="image/*" multiple>
+                    <small style="color:#64748b; display:block; margin-top:4px;">ছবি সিলেক্ট করে নিচে জুম/রিসাইজ করে যুক্ত করুন অথবা সরাসরি যুক্ত ছবির মধ্য থেকে Main ছবি ঠিক করুন।</small>
                 </div>
+
+                <!-- ছবি রিসাইজ / ক্রপ টুল -->
+                <div class="crop-box" id="cropBox">
+                    <div class="crop-stage-wrap">
+                        <canvas id="cropCanvas" width="400" height="400"></canvas>
+                    </div>
+                    <div class="slider-row">
+                        <label>ছবি ছোট-বড় করুন (Zoom): <span id="zoomVal">100%</span></label>
+                        <input type="range" id="zoomRange" min="0.5" max="2.5" step="0.05" value="1" oninput="drawCropPreview()">
+                    </div>
+                    <div class="slider-row">
+                        <label>ডানে-বামে সরান (X): <span id="offsetXVal">0</span></label>
+                        <input type="range" id="offsetXRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
+                    </div>
+                    <div class="slider-row">
+                        <label>ওপরে-নিচে সরান (Y): <span id="offsetYVal">0</span></label>
+                        <input type="range" id="offsetYRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
+                    </div>
+                    <button type="button" class="btn-add-cropped" onclick="addCroppedImageToQueue()">এই রিসাইজ ছবিটি লিস্টে যুক্ত করুন</button>
+                </div>
+
+                <!-- যুক্ত হওয়া সব ছবির প্রিভিউ ও Main সিলেক্টর -->
+                <div class="preview-grid" id="selectedImagesPreview"></div>
 
                 <button type="submit" class="btn-submit" id="submitBtn">পণ্য আপলোড করুন</button>
                 <button type="button" class="btn-cancel" id="cancelBtn" onclick="resetForm()">এডিট বাতিল করুন</button>
@@ -216,9 +475,9 @@
                         <tr>
                             <th>তারিখ</th>
                             <th>কাস্টমার তথ্য</th>
-                            <th>পণ্য ও দাম</th>
+                            <th>পণ্য, কোয়ান্টিটি ও মোট দাম</th>
                             <th>পেমেন্ট ও TrxID</th>
-                            <th>অ্যাকশন</th>
+                            <th>স্ট্যাটাস ও অ্যাকশন</th>
                         </tr>
                     </thead>
                     <tbody id="adminOrderList"></tbody>
@@ -260,163 +519,127 @@
             document.getElementById('adminLockOverlay').style.display = 'none';
         }
 
-        let productsCache = [];
-
-        async function loadAdminProducts() {
-            const res = await fetch('/api/products');
-            productsCache = await res.json();
-            const tbody = document.getElementById('adminProductList');
-
-            if (productsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">কোনো পণ্য নেই</td></tr>';
-                return;
+        // --- ডেলিভারি চার্জ ---
+        async function loadDeliveryCharge() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                const charge = Number(data.deliveryCharge);
+                const validCharge = Number.isFinite(charge) && charge >= 0 ? charge : 120;
+                document.getElementById('deliveryChargeInput').value = validCharge;
+                document.getElementById('currentChargeText').innerText = validCharge === 0 ? 'ফ্রি (৳ 0)' : `৳ ${validCharge}`;
+            } catch (e) {
+                document.getElementById('deliveryChargeInput').value = 120;
             }
-
-            tbody.innerHTML = productsCache.map(p => `
-                <tr>
-                    <td><img src="${p.image}" alt="${p.name}" class="thumb"></td>
-                    <td>
-                        <strong>${p.name}</strong><br>
-                        <small style="color:#64748b;">${p.description || ''}</small>
-                    </td>
-                    <td><strong>৳ ${p.price}</strong></td>
-                    <td>
-                        <div class="action-btns">
-                            <button class="btn-edit" onclick="startEdit('${p.id}')">Edit</button>
-                            <button class="btn-delete" onclick="deleteProduct('${p.id}')">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
         }
 
-        document.getElementById('productForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const editId = document.getElementById('editId').value;
-            const name = document.getElementById('pName').value.trim();
-            const price = document.getElementById('pPrice').value.trim();
-            const description = document.getElementById('pDesc').value.trim();
-            const imageFile = document.getElementById('pImage').files[0];
-
-            if (!editId && !imageFile) {
-                alert('নতুন পণ্যের জন্য একটি ছবি সিলেক্ট করুন!');
+        async function updateDeliveryChargeValue(chargeVal) {
+            const charge = Number(chargeVal);
+            if (!Number.isFinite(charge) || charge < 0) {
+                alert('সঠিক ডেলিভারি চার্জ দিন (0 বা তার বেশি)');
                 return;
             }
-
-            const formData = new FormData();
-            formData.append('name', name);
-            formData.append('price', price);
-            formData.append('description', description);
-            if (imageFile) {
-                formData.append('image', imageFile);
-            }
-
-            const url = editId ? `/api/products/${editId}` : '/api/products';
-            const method = editId ? 'PUT' : 'POST';
-
-            const res = await fetch(url, {
-                method: method,
-                headers: getAuthHeaders(),
-                body: formData
+            const res = await fetch('/api/settings', {
+                method: 'PUT',
+                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+                body: JSON.stringify({ deliveryCharge: charge })
             });
-
             const data = await res.json();
             if (data.success) {
-                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
-                resetForm();
-                loadAdminProducts();
+                alert(charge === 0 ? 'ডেলিভারি ফ্রি সেট করা হয়েছে!' : `ডেলিভারি চার্জ ৳ ${charge} সেট করা হয়েছে!`);
+                loadDeliveryCharge();
             } else {
-                alert(data.message || 'পণ্য সেভ করা যায়নি!');
+                alert(data.message || 'ডেলিভারি চার্জ সেভ করা যায়নি!');
             }
+        }
+
+        function saveDeliveryCharge() {
+            const val = document.getElementById('deliveryChargeInput').value;
+            updateDeliveryChargeValue(val);
+        }
+
+        function setFreeDelivery() {
+            document.getElementById('deliveryChargeInput').value = 0;
+            updateDeliveryChargeValue(0);
+        }
+
+        // --- ছবি রিসাইজ, মাল্টিপল ছবি ও মেইন ছবি সিলেক্টর ---
+        // প্রতিটি আইটেম: { type: 'existing' | 'file', url?: string, file?: File, preview: string }
+        let selectedMediaList = [];
+        let pendingFilesQueue = [];
+        let activeCropImg = null;
+
+        const cropCanvas = document.getElementById('cropCanvas');
+        const cropCtx = cropCanvas.getContext('2d');
+
+        document.getElementById('pImage').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            // প্রথম ছবি রিসাইজ/ক্রপ ক্যানভাসে লোড করি; বাকিগুলোও চাইলে একসাথে যুক্ত করা যাবে
+            pendingFilesQueue = files;
+            loadImageIntoCropper(pendingFilesQueue[0]);
         });
 
-        function startEdit(id) {
-            const p = productsCache.find(item => item.id === id);
-            if (!p) return;
-
-            document.getElementById('editId').value = p.id;
-            document.getElementById('pName').value = p.name;
-            document.getElementById('pPrice').value = p.price;
-            document.getElementById('pDesc').value = p.description || '';
-            document.getElementById('pImage').value = '';
-
-            document.getElementById('formTitle').innerText = 'পণ্য ও দাম এডিট করুন';
-            document.getElementById('imgLabel').innerText = 'নতুন ছবি (না দিলে আগের ছবি থাকবে)';
-            document.getElementById('submitBtn').innerText = 'পরিবর্তন সেভ করুন';
-            document.getElementById('cancelBtn').style.display = 'block';
+        function loadImageIntoCropper(file) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    activeCropImg = img;
+                    document.getElementById('zoomRange').value = 1;
+                    document.getElementById('offsetXRange').value = 0;
+                    document.getElementById('offsetYRange').value = 0;
+                    document.getElementById('cropBox').style.display = 'block';
+                    drawCropPreview();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
-        function resetForm() {
-            document.getElementById('productForm').reset();
-            document.getElementById('editId').value = '';
-            document.getElementById('formTitle').innerText = 'নতুন পণ্য যোগ করুন';
-            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি *';
-            document.getElementById('submitBtn').innerText = 'পণ্য আপলোড করুন';
-            document.getElementById('cancelBtn').style.display = 'none';
+        function drawCropPreview() {
+            if (!activeCropImg) return;
+            const zoom = parseFloat(document.getElementById('zoomRange').value) || 1;
+            const ox = parseFloat(document.getElementById('offsetXRange').value) || 0;
+            const oy = parseFloat(document.getElementById('offsetYRange').value) || 0;
+
+            document.getElementById('zoomVal').innerText = `${Math.round(zoom * 100)}%`;
+            document.getElementById('offsetXVal').innerText = ox;
+            document.getElementById('offsetYVal').innerText = oy;
+
+            const cw = cropCanvas.width;
+            const ch = cropCanvas.height;
+            cropCtx.clearRect(0, 0, cw, ch);
+            cropCtx.fillStyle = '#ffffff';
+            cropCtx.fillRect(0, 0, cw, ch);
+
+            const scaleToCover = Math.max(cw / activeCropImg.width, ch / activeCropImg.height) * zoom;
+            const drawW = activeCropImg.width * scaleToCover;
+            const drawH = activeCropImg.height * scaleToCover;
+            const drawX = (cw - drawW) / 2 + (ox * (cw / 220));
+            const drawY = (ch - drawH) / 2 + (oy * (ch / 220));
+
+            cropCtx.drawImage(activeCropImg, drawX, drawY, drawW, drawH);
         }
 
-        async function deleteProduct(id) {
-            if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
+        function addCroppedImageToQueue() {
+            if (!activeCropImg) return;
 
-            const res = await fetch(`/api/products/${id}`, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            const data = await res.json();
-            if (data.success) {
-                loadAdminProducts();
-            } else {
-                alert(data.message || 'পণ্য ডিলিট করা যায়নি!');
-            }
-        }
+            // ৮০০x৮০০ সাইজের আউটপুট ক্যানভাস তৈরি করে ফাইল সাইজ ও মাপ সমান রাখা হয়
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = 800;
+            outCanvas.height = 800;
+            const outCtx = outCanvas.getContext('2d');
 
-        async function loadOrders() {
-            const res = await fetch('/api/orders', {
-                headers: getAuthHeaders()
-            });
-            const orders = await res.json();
-            const tbody = document.getElementById('adminOrderList');
+            const zoom = parseFloat(document.getElementById('zoomRange').value) || 1;
+            const ox = parseFloat(document.getElementById('offsetXRange').value) || 0;
+            const oy = parseFloat(document.getElementById('offsetYRange').value) || 0;
 
-            if (!Array.isArray(orders) || orders.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
-                return;
-            }
+            outCtx.fillStyle = '#ffffff';
+            outCtx.fillRect(0, 0, 800, 800);
 
-            tbody.innerHTML = orders.map(o => `
-                <tr>
-                    <td><small>${o.date}</small></td>
-                    <td>
-                        <strong>${o.customerName}</strong><br>
-                        ফোন: <a href="tel:${o.customerPhone}">${o.customerPhone}</a><br>
-                        <small style="color:#475569;">${o.address}</small>
-                    </td>
-                    <td>
-                        <strong>${o.productName}</strong><br>
-                        <span style="color:#f97316; font-weight:700;">৳ ${o.price}</span>
-                    </td>
-                    <td>
-                        <strong>${o.paymentMethod}</strong><br>
-                        ${o.paymentMethod !== 'Cash on Delivery' ? `<small>নম্বর: ${o.senderNumber}<br>TrxID: <b>${o.trxId}</b></small>` : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>'}
-                    </td>
-                    <td>
-                        <button class="btn-delete" onclick="deleteOrder('${o.id}')">মুছুন</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        async function deleteOrder(id) {
-            if (!confirm('এই অর্ডারটি তালিকা থেকে মুছে ফেলবেন?')) return;
-            await fetch(`/api/orders/${id}`, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            loadOrders();
-        }
-
-        loadAdminProducts();
-        loadOrders();
-    </script>
-</body>
-</html>
+            const scaleToCover = Math.max(800 / activeCropImg.width, 800 / activeCropImg.height) * zoom;
+            const drawW = activeCropImg.width * scaleToCover;
+            const drawH = activeCropImg.height * scaleToCover;
+            const drawX = (
