@@ -4,7 +4,621 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gadget Cargo BD | সেরা গ্যাজেট শপ</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-soft: #1e293b;
+            --orange: #f97316;
+            --orange-dark: #ea580c;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --red: #dc2626;
+            --amber: #d97706;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        /* টপ বার */
+        .top-bar {
+            background: #020617;
+            color: #cbd5e1;
+            padding: 8px 5%;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* প্রিমিয়াম হেডার */
+        .site-header {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 14px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        .header-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .logo span { color: var(--orange); }
+
+        .search-bar {
+            flex: 1;
+            min-width: 240px;
+            max-width: 440px;
+            display: flex;
+            background: var(--white);
+            border-radius: 999px;
+            padding: 3px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 999px;
+            color: var(--text);
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .search-bar button:hover { transform: scale(1.02); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--orange); }
+
+        .cart-trigger-btn {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .cart-trigger-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.45);
+        }
+
+        .cart-count-pill {
+            background: var(--white);
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .admin-btn {
+            background: var(--navy-soft);
+            border: 1px solid #334155;
+            padding: 7px 13px;
+            border-radius: 8px;
+        }
+
+        /* হিরো ব্যানার */
+        .hero-banner {
+            background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.22), transparent 55%),
+                        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 54px 5%;
+        }
+
+        .hero-content {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.18);
+            color: #fdba74;
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            max-width: 720px;
+        }
+
+        .hero-content p {
+            color: #cbd5e1;
+            font-size: 15px;
+            max-width: 580px;
+            margin-bottom: 22px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
+            transition: transform 0.2s ease;
+        }
+        .hero-cta:hover { transform: translateY(-2px); }
+
+        /* মেইন কন্টেইনার ও গ্রিড */
+        .main-container {
+            max-width: 1240px;
+            margin: 36px auto;
+            padding: 0 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .count-badge {
+            background: #fff7ed;
+            color: var(--orange-dark);
+            border: 1px solid #fed7aa;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            background: rgba(15, 23, 42, 0.45);
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .card-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            padding: 0;
+        }
+        .card-dot.active {
+            background: var(--orange);
+            transform: scale(1.2);
+        }
+
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 39px;
+        }
+
+        .price-qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+        }
+        .qty-btn:hover { background: #e2e8f0; }
+
+        .qty-val {
+            min-width: 26px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 8px;
+        }
+
+        .cart-add-btn {
+            background: #f1f5f9;
+            color: var(--navy);
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .cart-add-btn:hover { background: #e2e8f0; }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .order-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.38);
+        }
+
+        /* অর্ডার ট্র্যাক ও ক্যান্সেল সেকশন */
+        .track-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 44px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .track-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 12px 0 18px;
+        }
+
+        .track-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .track-btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .order-track-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .st-Pending { background: #fef3c7; color: #b45309; }
+        .st-Delivered { background: #dcfce7; color: #15803d; }
+        .st-Rejected { background: #fee2e2; color: #b91c1c; }
+        .st-Cancelled { background: #e2e8f0; color: #334155; }
+
+        .cancel-order-btn {
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ফুটার */
+        .site-footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 32px 5%;
+            margin-top: 50px;
+        }
+        .site-footer h3 { color: var(--white); margin-bottom: 6px; }
+        .site-footer h3 span { color: var(--orange); }
+        .copyright { font-size: 13px; color: #94a3b8; margin-top: 8px; }
+
+        /* মোডাল (অর্ডার ও কার্ট) */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+        }
+
+        .close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-gallery-main {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .modal-thumbs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .modal-thumb {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .modal-thumb.active { border-color: var(--orange); }
+
+        .selected-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+        .selected-price { font-size: 14px; font-weight: 700; color: var(--orange-dark); margin-bottom: 10px; }
+
+        .bill-summary {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0 14px;
+            font-size: 14px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .bill-row.total {
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 8px;
+            margin-top: 6px;
+            margin-bottom: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .modal-content input,
+        .modal-content textarea,
+        .modal-content select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.3);
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+    </style>
 </head>
 <body>
     <div class="top-bar">
@@ -24,6 +638,10 @@
             <nav class="nav-links">
                 <a href="index.html">হোম</a>
                 <a href="#products-section">সব গ্যাজেট</a>
+                <a href="#track-order-section">অর্ডার ট্র্যাক</a>
+                <button type="button" class="cart-trigger-btn" onclick="openCartModal()">
+                    কার্ট <span id="cartBadgeCount" class="cart-count-pill">0</span>
+                </button>
                 <a href="admin.html" class="admin-btn">কন্ট্রোল প্যানেল</a>
             </nav>
         </div>
@@ -45,6 +663,19 @@
         </div>
 
         <div id="productGrid" class="product-grid"></div>
+
+        <!-- কাস্টমার অর্ডার ট্র্যাক ও ক্যান্সেল -->
+        <section id="track-order-section" class="track-section">
+            <h2>আপনার অর্ডার দেখুন ও ক্যান্সেল করুন</h2>
+            <p style="font-size:14px; color:#64748b;">অর্ডারের সময় দেওয়া মোবাইল নম্বর দিয়ে সার্চ করলে বর্তমান স্ট্যাটাস (Pending / Delivered / Rejected) দেখতে পারবেন।</p>
+
+            <div class="track-form">
+                <input type="text" id="trackPhoneInput" placeholder="মোবাইল নম্বর লিখুন (যেমন: 01700000000)">
+                <button type="button" class="track-btn" onclick="trackCustomerOrders()">অর্ডার খুঁজুন</button>
+            </div>
+
+            <div id="customerOrdersList"></div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -53,75 +684,184 @@
         <p class="copyright">&copy; 2026 Gadget Cargo BD</p>
     </footer>
 
-    <!-- অর্ডার পপআপ -->
+    <!-- সিঙ্গেল পণ্য অর্ডার পপআপ -->
     <div id="orderModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
+            <span class="close" onclick="closeOrderModal()">&times;</span>
             <h3>অর্ডার সম্পন্ন করুন</h3>
+
+            <img id="modalMainImg" src="" alt="" class="modal-gallery-main">
+            <div id="modalThumbs" class="modal-thumbs"></div>
+
             <p id="modalProductName" class="selected-title"></p>
             <p id="modalProductPrice" class="selected-price"></p>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span style="font-size:14px; font-weight:700;">পরিমাণ (Quantity):</span>
+                <div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+                    <span id="modalQtyValue" class="qty-val">1</span>
+                    <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="bill-summary">
+                <div class="bill-row">
+                    <span>পণ্যের দাম:</span>
+                    <strong id="modalSubtotalText">৳ 0</strong>
+                </div>
+                <div class="bill-row">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <strong id="modalDeliveryText">৳ 120</strong>
+                </div>
+                <div class="bill-row total">
+                    <span>সর্বমোট বিল:</span>
+                    <span id="modalTotalText">৳ 120</span>
+                </div>
+            </div>
 
             <input type="text" id="custName" placeholder="আপনার পূর্ণ নাম *">
             <input type="text" id="custPhone" placeholder="মোবাইল নম্বর (যেমন: 01700000000) *">
             <textarea id="custAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা (জেলা, থানা, এলাকা) *"></textarea>
 
-            <label style="font-size:13px; font-weight:700; margin-top:4px;">পেমেন্ট পদ্ধতি বেছে নিন:</label>
-            <select id="paymentMethod" onchange="togglePaymentBox()" style="padding:10px; border:1px solid #cbd5e1; border-radius:6px;">
+            <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">পেমেন্ট পদ্ধতি বেছে নিন:</label>
+            <select id="paymentMethod" onchange="togglePaymentBox('single')">
                 <option value="Cash on Delivery">Cash on Delivery (পণ্য হাতে পেয়ে টাকা)</option>
                 <option value="bKash">bKash (বিকাশ সেন্ড মানি)</option>
                 <option value="Nagad">Nagad (নগদ সেন্ড মানি)</option>
             </select>
 
-            <div id="mobileBankingBox" style="display:none; background:#fff7ed; border:1px solid #fdba74; padding:10px; border-radius:6px; font-size:13px;">
-                <p style="color:#9a3412; font-weight:700; margin-bottom:5px;">
+            <div id="mobileBankingBox" style="display:none; background:#fff7ed; border:1px solid #fdba74; padding:10px; border-radius:8px; font-size:13px; margin-bottom:10px;">
+                <p style="color:#9a3412; font-weight:700; margin-bottom:6px;">
                     নিচের নম্বরে Send Money করুন:<br>
                     bKash / Nagad Personal: <span style="font-size:15px; color:#ea580c;">01827380488</span>
                 </p>
                 <input type="text" id="senderNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন *" style="margin-bottom:6px;">
-                <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন *">
+                <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন *" style="margin-bottom:0;">
             </div>
 
-            <button class="confirm-btn" onclick="confirmOrder()">অর্ডার কনফার্ম করুন</button>
+            <button type="button" class="confirm-btn" onclick="confirmSingleOrder()">অর্ডার কনফার্ম করুন</button>
+        </div>
+    </div>
+
+    <!-- কার্ট ও চেকআউট মোডাল -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCartModal()">&times;</span>
+            <h3>আপনার শপিং কার্ট</h3>
+
+            <div id="cartItemsContainer" style="margin:12px 0;"></div>
+
+            <div class="bill-summary">
+                <div class="bill-row">
+                    <span>সাবটোটাল:</span>
+                    <strong id="cartSubtotalText">৳ 0</strong>
+                </div>
+                <div class="bill-row">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <strong id="cartDeliveryText">৳ 120</strong>
+                </div>
+                <div class="bill-row total">
+                    <span>সর্বমোট বিল:</span>
+                    <span id="cartTotalText">৳ 120</span>
+                </div>
+            </div>
+
+            <div id="cartCheckoutForm">
+                <input type="text" id="cartCustName" placeholder="আপনার পূর্ণ নাম *">
+                <input type="text" id="cartCustPhone" placeholder="মোবাইল নম্বর (যেমন: 01700000000) *">
+                <textarea id="cartCustAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা (জেলা, থানা, এলাকা) *"></textarea>
+
+                <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">পেমেন্ট পদ্ধতি বেছে নিন:</label>
+                <select id="cartPaymentMethod" onchange="togglePaymentBox('cart')">
+                    <option value="Cash on Delivery">Cash on Delivery (পণ্য হাতে পেয়ে টাকা)</option>
+                    <option value="bKash">bKash (বিকাশ সেন্ড মানি)</option>
+                    <option value="Nagad">Nagad (নগদ সেন্ড মানি)</option>
+                </select>
+
+                <div id="cartMobileBankingBox" style="display:none; background:#fff7ed; border:1px solid #fdba74; padding:10px; border-radius:8px; font-size:13px; margin-bottom:10px;">
+                    <p style="color:#9a3412; font-weight:700; margin-bottom:6px;">
+                        নিচের নম্বরে Send Money করুন:<br>
+                        bKash / Nagad Personal: <span style="font-size:15px; color:#ea580c;">01827380488</span>
+                    </p>
+                    <input type="text" id="cartSenderNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন *" style="margin-bottom:6px;">
+                    <input type="text" id="cartTrxId" placeholder="Transaction ID (TrxID) লিখুন *" style="margin-bottom:0;">
+                </div>
+
+                <button type="button" class="confirm-btn" onclick="confirmCartOrder()">কার্ট থেকে অর্ডার করুন</button>
+            </div>
         </div>
     </div>
 
     <script>
         let allProducts = [];
+        let deliveryCharge = 120;
         let selectedProduct = null;
+        let modalQty = 1;
+        const cardQtyMap = {};
+        const cardImgIndexMap = {};
+        let cart = JSON.parse(localStorage.getItem('gc_cart') || '[]');
 
-        async function loadProducts() {
-            try {
-                const res = await fetch('/api/products');
-                allProducts = await res.json();
-                renderProducts(allProducts);
-            } catch (err) {
-                console.error('পণ্য লোড করতে সমস্যা হয়েছে:', err);
-            }
+        function getProductImages(p) {
+            if (Array.isArray(p.images) && p.images.length > 0) return p.images;
+            if (p.image) return [p.image];
+            return [''];
         }
 
-        function renderProducts(list) {
-            const grid = document.getElementById('productGrid');
-            const countBadge = document.getElementById('productCount');
-            countBadge.innerText = `${list.length} টি পণ্য`;
+        function formatDeliveryText(charge) {
+            return Number(charge) === 0 ? 'ফ্রি (৳ 0)' : `৳ ${Number(charge)}`; }  async function loadSettings() { try { const res = await fetch('/api/settings'); const data = await res.json(); const val = Number(data.deliveryCharge); deliveryCharge = Number.isFinite(val) && val >= 0 ? val : 120; } catch (err) { deliveryCharge = 120; } updateModalBill(); renderCartModal(); }  async function loadProducts() { try { const res = await fetch('/api/products'); allProducts = await res.json(); renderProducts(allProducts); } catch (err) { console.error('পণ্য লোড করতে সমস্যা হয়েছে:', err); } }  function renderProducts(list) { const grid = document.getElementById('productGrid'); const countBadge = document.getElementById('productCount'); countBadge.innerText = `${list.length} টি পণ্য`;
 
             if (!list || list.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1 / -1; text-align:center; padding:30px; color:#64748b;">কোনো পণ্য পাওয়া যায়নি</p>';
+                grid.innerHTML = '<p style="grid-column: 1 / -1; text-align:center; padding:30px; color:#64748b;">কোনো পণ্য পাওয়া যায়নি</p>';
                 return;
             }
 
-            grid.innerHTML = list.map(p => `
-                <div class="product-card">
-                    <img src="${p.image}" alt="${p.name}" class="product-img">
-                    <div class="product-info">
-                        <h3 class="product-title">${p.name}</h3>
-                        <p class="product-desc">${p.description || ''}</p>
-                        <div class="product-bottom">
-                            <span class="product-price">৳ ${p.price}</span>
-                            <button class="order-btn" onclick="openOrderModal('${p.id}')">অর্ডার করুন</button>
+            grid.innerHTML = list.map(p => {
+                const imgs = getProductImages(p);
+                const activeIdx = cardImgIndexMap[p.id] || 0;
+                const currentImg = imgs[activeIdx] || imgs[0] || '';
+                const qty = cardQtyMap[p.id] || 1;
+
+                const dotsHtml = imgs.length > 1
+                    ? `<div class="card-dots">
+                        ${imgs.map((_, i) => `<button type="button" class="card-dot ${i === activeIdx ? 'active' : ''}" onclick="switchCardImage('${p.id}', ${i})" aria-label="ছবি ${i + 1}"></button>`).join('')}
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img id="cardImg-${p.id}" src="${currentImg}" alt="${p.name}" class="product-img">
+                            ${dotsHtml}
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${p.name}</h3>
+                            <p class="product-desc">${p.description || ''}</p>
+                            <div class="price-qty-row">
+                                <span class="product-price">৳ ${p.price}</span>
+                                <div class="qty-box">
+                                    <button type="button" class="qty-btn" onclick="changeCardQty('${p.id}', -1)">-</button>
+                                    <span id="cardQty-${p.id}" class="qty-val">${qty}</span>
+                                    <button type="button" class="qty-btn" onclick="changeCardQty('${p.id}', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button type="button" class="cart-add-btn" onclick="addToCart('${p.id}')">+ কার্ট</button>
+                                <button type="button" class="order-btn" onclick="openOrderModal('${p.id}')">অর্ডার করুন</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function switchCardImage(productId, idx) {
+            cardImgIndexMap[productId] = idx;
+            const p = allProducts.find(item => item.id === productId);
+            if (!p) return;
+            const imgs = getProductImages(p);
+            const imgEl = document.getElementById(`cardImg-${productId}`); if (imgEl && imgs[idx]) imgEl.src = imgs[idx];  const card = imgEl ? imgEl.closest('.product-card') : null; if (card) { card.querySelectorAll('.card-dot').forEach((dot, i) => { dot.classList.toggle('active', i === idx); }); } }  function changeCardQty(productId, delta) { const current = cardQtyMap[productId] \vert{}\vert{} 1; const next = Math.max(1, current + delta); cardQtyMap[productId] = next; const el = document.getElementById(`cardQty-${productId}`);
+            if (el) el.innerText = next;
         }
 
         function searchProduct() {
@@ -133,85 +873,90 @@
             renderProducts(filtered);
         }
 
-        function openOrderModal(id) {
-            selectedProduct = allProducts.find(item => item.id === id);
-            if (!selectedProduct) return;
-
-            document.getElementById('modalProductName').innerText = selectedProduct.name;
-            document.getElementById('modalProductPrice').innerText = `দাম: ৳ ${selectedProduct.price}`;
-            document.getElementById('orderModal').style.display = 'flex';
+        // --- কার্ট ম্যানেজমেন্ট ---
+        function saveCart() {
+            localStorage.setItem('gc_cart', JSON.stringify(cart));
+            updateCartBadge();
         }
 
-        function closeModal() {
-            document.getElementById('orderModal').style.display = 'none';
-            document.getElementById('custName').value = '';
-            document.getElementById('custPhone').value = '';
-            document.getElementById('custAddress').value = '';
-            document.getElementById('senderNumber').value = '';
-            document.getElementById('trxId').value = '';
-            document.getElementById('paymentMethod').value = 'Cash on Delivery';
-            togglePaymentBox();
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            document.getElementById('cartBadgeCount').innerText = totalItems;
         }
 
-        function togglePaymentBox() {
-            const method = document.getElementById('paymentMethod').value;
-            const box = document.getElementById('mobileBankingBox');
-            box.style.display = (method === 'bKash' || method === 'Nagad') ? 'block' : 'none';
-        }
+        function addToCart(productId) {
+            const p = allProducts.find(item => item.id === productId);
+            if (!p) return;
+            const qty = cardQtyMap[productId] || 1;
+            const imgs = getProductImages(p);
 
-        async function confirmOrder() {
-            if (!selectedProduct) return;
-
-            const customerName = document.getElementById('custName').value.trim();
-            const customerPhone = document.getElementById('custPhone').value.trim();
-            const address = document.getElementById('custAddress').value.trim();
-            const paymentMethod = document.getElementById('paymentMethod').value;
-            const senderNumber = document.getElementById('senderNumber').value.trim();
-            const trxId = document.getElementById('trxId').value.trim();
-
-            if (!customerName || !customerPhone || !address) {
-                alert('দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!');
-                return;
-            }
-
-            if ((paymentMethod === 'bKash' || paymentMethod === 'Nagad') && (!senderNumber || !trxId)) {
-                alert('bKash/Nagad-এর জন্য সেন্ডার নম্বর এবং Transaction ID (TrxID) আবশ্যক!');
-                return;
-            }
-
-            const orderPayload = {
-                productId: selectedProduct.id,
-                productName: selectedProduct.name,
-                price: selectedProduct.price,
-                customerName,
-                customerPhone,
-                address,
-                paymentMethod,
-                senderNumber,
-                trxId,
-                date: new Date().toLocaleString('bn-BD')
-            };
-
-            try {
-                const res = await fetch('/api/orders', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(orderPayload)
+            const existingIdx = cart.findIndex(item => item.id === p.id);
+            if (existingIdx > -1) {
+                cart[existingIdx].quantity += qty;
+            } else {
+                cart.push({
+                    id: p.id,
+                    name: p.name,
+                    price: Number(p.price) || 0,
+                    quantity: qty,
+                    image: imgs[0] || ''
                 });
-                const data = await res.json();
-                if (data.success) {
-                    alert('আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! ধন্যবাদ।');
-                    closeModal();
-                } else {
-                    alert('অর্ডার পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
-                }
-            } catch (err) {
-                console.error(err);
-                alert('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।');
             }
+            saveCart();
+            alert(`"${p.name}" (${qty} টি) কার্টে যুক্ত হয়েছে!`);
         }
 
-        loadProducts();
-    </script>
-</body>
-</html>
+        function openCartModal() {
+            renderCartModal();
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function changeCartItemQty(index, delta) {
+            if (!cart[index]) return;
+            const nextQty = (cart[index].quantity || 1) + delta;
+            if (nextQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = nextQty;
+            }
+            saveCart();
+            renderCartModal();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCartModal();
+        }
+
+        function renderCartModal() {
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutForm = document.getElementById('cartCheckoutForm');
+
+            if (!cart.length) {
+                container.innerHTML = '<p style="text-align:center; padding:18px; color:#64748b;">আপনার কার্ট বর্তমানে খালি।</p>';
+                checkoutForm.style.display = 'none';
+                document.getElementById('cartSubtotalText').innerText = '৳ 0';
+                document.getElementById('cartDeliveryText').innerText = formatDeliveryText(deliveryCharge);
+                document.getElementById('cartTotalText').innerText = '৳ 0';
+                return;
+            }
+
+            checkoutForm.style.display = 'block';
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item-row">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small style="color:#64748b;">৳ ${item.price} × ${item.quantity} = <b>৳ ${item.price * item.quantity}</b></small>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="changeCartItemQty(${idx}, -1)">-</button>
+                            <span class="qty-val">${item.quantity}</span>
+                            <button type="button" class="qty-btn" onclick="changeCartItemQty(${idx}, 1)">+</button>
+                        </div>
+                        <button type="button" class="cancel-order-btn" onclick="removeCartItem(${
