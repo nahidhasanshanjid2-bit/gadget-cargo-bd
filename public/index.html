@@ -24,7 +24,6 @@
         html { scroll-behavior: smooth; }
         body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
-        /* টপ বার */
         .top-bar {
             background: #020617;
             color: #cbd5e1;
@@ -37,7 +36,6 @@
             gap: 8px;
         }
 
-        /* প্রিমিয়াম হেডার */
         .site-header {
             background: rgba(15, 23, 42, 0.96);
             backdrop-filter: blur(10px);
@@ -105,7 +103,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
@@ -147,14 +145,6 @@
             border-radius: 999px;
         }
 
-        .admin-btn {
-            background: var(--navy-soft);
-            border: 1px solid #334155;
-            padding: 7px 13px;
-            border-radius: 8px;
-        }
-
-        /* হিরো ব্যানার */
         .hero-banner {
             background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.22), transparent 55%),
                         linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -208,7 +198,6 @@
         }
         .hero-cta:hover { transform: translateY(-2px); }
 
-        /* মেইন কন্টেইনার ও গ্রিড */
         .main-container {
             max-width: 1240px;
             margin: 36px auto;
@@ -412,7 +401,6 @@
             box-shadow: 0 8px 18px rgba(234, 88, 12, 0.38);
         }
 
-        /* অর্ডার ট্র্যাক ও ক্যান্সেল সেকশন */
         .track-section {
             background: var(--white);
             border: 1px solid var(--border);
@@ -484,7 +472,6 @@
             cursor: pointer;
         }
 
-        /* ফুটার */
         .site-footer {
             background: var(--navy);
             color: #cbd5e1;
@@ -496,7 +483,6 @@
         .site-footer h3 span { color: var(--orange); }
         .copyright { font-size: 13px; color: #94a3b8; margin-top: 8px; }
 
-        /* মোডাল (অর্ডার ও কার্ট) */
         .modal {
             display: none;
             position: fixed;
@@ -632,7 +618,7 @@
 
             <div class="search-bar">
                 <input type="text" id="searchBox" placeholder="স্মার্টওয়াচ, ইয়ারবাড, চার্জার খুঁজুন..." onkeyup="searchProduct()">
-                <button onclick="searchProduct()">খুঁজুন</button>
+                <button type="button" onclick="searchProduct()">খুঁজুন</button>
             </div>
 
             <nav class="nav-links">
@@ -642,7 +628,6 @@
                 <button type="button" class="cart-trigger-btn" onclick="openCartModal()">
                     কার্ট <span id="cartBadgeCount" class="cart-count-pill">0</span>
                 </button>
-                <a href="admin.html" class="admin-btn">কন্ট্রোল প্যানেল</a>
             </nav>
         </div>
     </header>
@@ -664,7 +649,6 @@
 
         <div id="productGrid" class="product-grid"></div>
 
-        <!-- কাস্টমার অর্ডার ট্র্যাক ও ক্যান্সেল -->
         <section id="track-order-section" class="track-section">
             <h2>আপনার অর্ডার দেখুন ও ক্যান্সেল করুন</h2>
             <p style="font-size:14px; color:#64748b;">অর্ডারের সময় দেওয়া মোবাইল নম্বর দিয়ে সার্চ করলে বর্তমান স্ট্যাটাস (Pending / Delivered / Rejected) দেখতে পারবেন।</p>
@@ -684,7 +668,6 @@
         <p class="copyright">&copy; 2026 Gadget Cargo BD</p>
     </footer>
 
-    <!-- সিঙ্গেল পণ্য অর্ডার পপআপ -->
     <div id="orderModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeOrderModal()">&times;</span>
@@ -744,7 +727,6 @@
         </div>
     </div>
 
-    <!-- কার্ট ও চেকআউট মোডাল -->
     <div id="cartModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeCartModal()">&times;</span>
@@ -809,88 +791,131 @@
         }
 
         function formatDeliveryText(charge) {
-            return Number(charge) === 0 ? 'ফ্রি (৳ 0)' : `৳ ${Number(charge)}`; }  async function loadSettings() { try { const res = await fetch('/api/settings'); const data = await res.json(); const val = Number(data.deliveryCharge); deliveryCharge = Number.isFinite(val) && val >= 0 ? val : 120; } catch (err) { deliveryCharge = 120; } updateModalBill(); renderCartModal(); }  async function loadProducts() { try { const res = await fetch('/api/products'); allProducts = await res.json(); renderProducts(allProducts); } catch (err) { console.error('পণ্য লোড করতে সমস্যা হয়েছে:', err); } }  function renderProducts(list) { const grid = document.getElementById('productGrid'); const countBadge = document.getElementById('productCount'); countBadge.innerText = `${list.length} টি পণ্য`;
+            return Number(charge) === 0 ? 'ফ্রি (৳ 0)' : '৳ ' + Number(charge);
+        }
+
+        async function loadSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                const val = Number(data.deliveryCharge);
+                deliveryCharge = Number.isFinite(val) && val >= 0 ? val : 120;
+            } catch (err) {
+                deliveryCharge = 120;
+            }
+            updateModalBill();
+            renderCartModal();
+        }
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/products');
+                allProducts = await res.json();
+                renderProducts(allProducts);
+            } catch (err) {
+                console.error('পণ্য লোড করতে সমস্যা হয়েছে:', err);
+            }
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productGrid');
+            const countBadge = document.getElementById('productCount');
+            countBadge.innerText = list.length + ' টি পণ্য';
 
             if (!list || list.length === 0) {
                 grid.innerHTML = '<p style="grid-column: 1 / -1; text-align:center; padding:30px; color:#64748b;">কোনো পণ্য পাওয়া যায়নি</p>';
                 return;
             }
 
-            grid.innerHTML = list.map(p => {
+            grid.innerHTML = list.map(function(p) {
                 const imgs = getProductImages(p);
                 const activeIdx = cardImgIndexMap[p.id] || 0;
                 const currentImg = imgs[activeIdx] || imgs[0] || '';
                 const qty = cardQtyMap[p.id] || 1;
 
                 const dotsHtml = imgs.length > 1
-                    ? `<div class="card-dots">
-                        ${imgs.map((_, i) => `<button type="button" class="card-dot ${i === activeIdx ? 'active' : ''}" onclick="switchCardImage('${p.id}', ${i})" aria-label="ছবি ${i + 1}"></button>`).join('')}
-                       </div>`
+                    ? '<div class="card-dots">' +
+                        imgs.map(function(_, i) {
+                            return '<button type="button" class="card-dot ' + (i === activeIdx ? 'active' : '') + '" onclick="switchCardImage(\'' + p.id + '\', ' + i + ')" aria-label="ছবি ' + (i + 1) + '"></button>';
+                        }).join('') +
+                      '</div>'
                     : '';
 
-                return `
-                    <div class="product-card">
-                        <div class="card-img-wrap">
-                            <img id="cardImg-${p.id}" src="${currentImg}" alt="${p.name}" class="product-img">
-                            ${dotsHtml}
-                        </div>
-                        <div class="product-info">
-                            <h3 class="product-title">${p.name}</h3>
-                            <p class="product-desc">${p.description || ''}</p>
-                            <div class="price-qty-row">
-                                <span class="product-price">৳ ${p.price}</span>
-                                <div class="qty-box">
-                                    <button type="button" class="qty-btn" onclick="changeCardQty('${p.id}', -1)">-</button>
-                                    <span id="cardQty-${p.id}" class="qty-val">${qty}</span>
-                                    <button type="button" class="qty-btn" onclick="changeCardQty('${p.id}', 1)">+</button>
-                                </div>
-                            </div>
-                            <div class="card-actions">
-                                <button type="button" class="cart-add-btn" onclick="addToCart('${p.id}')">+ কার্ট</button>
-                                <button type="button" class="order-btn" onclick="openOrderModal('${p.id}')">অর্ডার করুন</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
+                return '<div class="product-card">' +
+                    '<div class="card-img-wrap">' +
+                        '<img id="cardImg-' + p.id + '" src="' + currentImg + '" alt="' + p.name + '" class="product-img">' +
+                        dotsHtml +
+                    '</div>' +
+                    '<div class="product-info">' +
+                        '<h3 class="product-title">' + p.name + '</h3>' +
+                        '<p class="product-desc">' + (p.description || '') + '</p>' +
+                        '<div class="price-qty-row">' +
+                            '<span class="product-price">৳ ' + p.price + '</span>' +
+                            '<div class="qty-box">' +
+                                '<button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', -1)">-</button>' +
+                                '<span id="cardQty-' + p.id + '" class="qty-val">' + qty + '</span>' +
+                                '<button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="card-actions">' +
+                            '<button type="button" class="cart-add-btn" onclick="addToCart(\'' + p.id + '\')">+ কার্ট</button>' +
+                            '<button type="button" class="order-btn" onclick="openOrderModal(\'' + p.id + '\')">অর্ডার করুন</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
             }).join('');
         }
 
         function switchCardImage(productId, idx) {
             cardImgIndexMap[productId] = idx;
-            const p = allProducts.find(item => item.id === productId);
+            const p = allProducts.find(function(item) { return item.id === productId; });
             if (!p) return;
             const imgs = getProductImages(p);
-            const imgEl = document.getElementById(`cardImg-${productId}`); if (imgEl && imgs[idx]) imgEl.src = imgs[idx];  const card = imgEl ? imgEl.closest('.product-card') : null; if (card) { card.querySelectorAll('.card-dot').forEach((dot, i) => { dot.classList.toggle('active', i === idx); }); } }  function changeCardQty(productId, delta) { const current = cardQtyMap[productId] \vert{}\vert{} 1; const next = Math.max(1, current + delta); cardQtyMap[productId] = next; const el = document.getElementById(`cardQty-${productId}`);
+            const imgEl = document.getElementById('cardImg-' + productId);
+            if (imgEl && imgs[idx]) imgEl.src = imgs[idx];
+
+            const card = imgEl ? imgEl.closest('.product-card') : null;
+            if (card) {
+                card.querySelectorAll('.card-dot').forEach(function(dot, i) {
+                    dot.classList.toggle('active', i === idx);
+                });
+            }
+        }
+
+        function changeCardQty(productId, delta) {
+            const current = cardQtyMap[productId] || 1;
+            const next = Math.max(1, current + delta);
+            cardQtyMap[productId] = next;
+            const el = document.getElementById('cardQty-' + productId);
             if (el) el.innerText = next;
         }
 
         function searchProduct() {
             const q = document.getElementById('searchBox').value.trim().toLowerCase();
-            const filtered = allProducts.filter(p =>
-                (p.name && p.name.toLowerCase().includes(q)) ||
-                (p.description && p.description.toLowerCase().includes(q))
-            );
+            const filtered = allProducts.filter(function(p) {
+                return (p.name && p.name.toLowerCase().includes(q)) ||
+                    (p.description && p.description.toLowerCase().includes(q));
+            });
             renderProducts(filtered);
         }
 
-        // --- কার্ট ম্যানেজমেন্ট ---
         function saveCart() {
             localStorage.setItem('gc_cart', JSON.stringify(cart));
             updateCartBadge();
         }
 
         function updateCartBadge() {
-            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const totalItems = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
             document.getElementById('cartBadgeCount').innerText = totalItems;
         }
 
         function addToCart(productId) {
-            const p = allProducts.find(item => item.id === productId);
+            const p = allProducts.find(function(item) { return item.id === productId; });
             if (!p) return;
             const qty = cardQtyMap[productId] || 1;
             const imgs = getProductImages(p);
 
-            const existingIdx = cart.findIndex(item => item.id === p.id);
+            const existingIdx = cart.findIndex(function(item) { return item.id === p.id; });
             if (existingIdx > -1) {
                 cart[existingIdx].quantity += qty;
             } else {
@@ -903,7 +928,7 @@
                 });
             }
             saveCart();
-            alert(`"${p.name}" (${qty} টি) কার্টে যুক্ত হয়েছে!`);
+            alert('"' + p.name + '" (' + qty + ' টি) কার্টে যুক্ত হয়েছে!');
         }
 
         function openCartModal() {
@@ -947,16 +972,286 @@
             }
 
             checkoutForm.style.display = 'block';
-            container.innerHTML = cart.map((item, idx) => `
-                <div class="cart-item-row">
-                    <div>
-                        <strong>${item.name}</strong><br>
-                        <small style="color:#64748b;">৳ ${item.price} × ${item.quantity} = <b>৳ ${item.price * item.quantity}</b></small>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:6px;">
-                        <div class="qty-box">
-                            <button type="button" class="qty-btn" onclick="changeCartItemQty(${idx}, -1)">-</button>
-                            <span class="qty-val">${item.quantity}</span>
-                            <button type="button" class="qty-btn" onclick="changeCartItemQty(${idx}, 1)">+</button>
-                        </div>
-                        <button type="button" class="cancel-order-btn" onclick="removeCartItem(${
+            container.innerHTML = cart.map(function(item, idx) {
+                return '<div class="cart-item-row">' +
+                    '<div>' +
+                        '<strong>' + item.name + '</strong><br>' +
+                        '<small style="color:#64748b;">৳ ' + item.price + ' × ' + item.quantity + ' = <b>৳ ' + (item.price * item.quantity) + '</b></small>' +
+                    '</div>' +
+                    '<div style="display:flex; align-items:center; gap:6px;">' +
+                        '<div class="qty-box">' +
+                            '<button type="button" class="qty-btn" onclick="changeCartItemQty(' + idx + ', -1)">-</button>' +
+                            '<span class="qty-val">' + item.quantity + '</span>' +
+                            '<button type="button" class="qty-btn" onclick="changeCartItemQty(' + idx + ', 1)">+</button>' +
+                        '</div>' +
+                        '<button type="button" class="cancel-order-btn" onclick="removeCartItem(' + idx + ')">&times;</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+
+            const subtotal = cart.reduce(function(sum, item) {
+                return sum + ((Number(item.price) || 0) * (item.quantity || 1));
+            }, 0);
+            const total = subtotal + deliveryCharge;
+
+            document.getElementById('cartSubtotalText').innerText = '৳ ' + subtotal;
+            document.getElementById('cartDeliveryText').innerText = formatDeliveryText(deliveryCharge);
+            document.getElementById('cartTotalText').innerText = '৳ ' + total;
+        }
+
+        function openOrderModal(id) {
+            selectedProduct = allProducts.find(function(item) { return item.id === id; });
+            if (!selectedProduct) return;
+
+            modalQty = cardQtyMap[id] || 1;
+            const imgs = getProductImages(selectedProduct);
+
+            document.getElementById('modalProductName').innerText = selectedProduct.name;
+            document.getElementById('modalProductPrice').innerText = 'একক দাম: ৳ ' + selectedProduct.price;
+            document.getElementById('modalQtyValue').innerText = modalQty;
+
+            const mainImg = document.getElementById('modalMainImg');
+            const thumbsBox = document.getElementById('modalThumbs');
+            mainImg.src = imgs[0] || '';
+
+            if (imgs.length > 1) {
+                thumbsBox.innerHTML = imgs.map(function(url, idx) {
+                    return '<img src="' + url + '" alt="Thumb ' + (idx + 1) + '" class="modal-thumb ' + (idx === 0 ? 'active' : '') + '" onclick="selectModalThumb(\'' + url + '\', this)">';
+                }).join('');
+            } else {
+                thumbsBox.innerHTML = '';
+            }
+
+            updateModalBill();
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function selectModalThumb(url, el) {
+            document.getElementById('modalMainImg').src = url;
+            document.querySelectorAll('.modal-thumb').forEach(function(t) { t.classList.remove('active'); });
+            el.classList.add('active');
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById('modalQtyValue').innerText = modalQty;
+            updateModalBill();
+        }
+
+        function updateModalBill() {
+            if (!selectedProduct) return;
+            const subtotal = (Number(selectedProduct.price) || 0) * modalQty;
+            const total = subtotal + deliveryCharge;
+            document.getElementById('modalSubtotalText').innerText = '৳ ' + subtotal;
+            document.getElementById('modalDeliveryText').innerText = formatDeliveryText(deliveryCharge);
+            document.getElementById('modalTotalText').innerText = '৳ ' + total;
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('custAddress').value = '';
+            document.getElementById('senderNumber').value = '';
+            document.getElementById('trxId').value = '';
+            document.getElementById('paymentMethod').value = 'Cash on Delivery';
+            togglePaymentBox('single');
+        }
+
+        function togglePaymentBox(mode) {
+            if (mode === 'cart') {
+                const method = document.getElementById('cartPaymentMethod').value;
+                document.getElementById('cartMobileBankingBox').style.display =
+                    (method === 'bKash' || method === 'Nagad') ? 'block' : 'none';
+            } else {
+                const method = document.getElementById('paymentMethod').value;
+                document.getElementById('mobileBankingBox').style.display =
+                    (method === 'bKash' || method === 'Nagad') ? 'block' : 'none';
+            }
+        }
+
+        async function confirmSingleOrder() {
+            if (!selectedProduct) return;
+
+            const customerName = document.getElementById('custName').value.trim();
+            const customerPhone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+            const trxId = document.getElementById('trxId').value.trim();
+
+            if (!customerName || !customerPhone || !address) {
+                alert('দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!');
+                return;
+            }
+
+            if ((paymentMethod === 'bKash' || paymentMethod === 'Nagad') && (!senderNumber || !trxId)) {
+                alert('bKash/Nagad-এর জন্য সেন্ডার নম্বর এবং Transaction ID (TrxID) আবশ্যক!');
+                return;
+            }
+
+            const imgs = getProductImages(selectedProduct);
+            const orderPayload = {
+                productId: selectedProduct.id,
+                productName: selectedProduct.name,
+                unitPrice: Number(selectedProduct.price) || 0,
+                quantity: modalQty,
+                image: imgs[0] || '',
+                customerName: customerName,
+                customerPhone: customerPhone,
+                address: address,
+                paymentMethod: paymentMethod,
+                senderNumber: senderNumber,
+                trxId: trxId
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderPayload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('gc_last_phone', customerPhone);
+                    document.getElementById('trackPhoneInput').value = customerPhone;
+                    alert('আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! ধন্যবাদ।');
+                    closeOrderModal();
+                    trackCustomerOrders();
+                } else {
+                    alert(data.message || 'অর্ডার পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।');
+            }
+        }
+
+        async function confirmCartOrder() {
+            if (!cart.length) return;
+
+            const customerName = document.getElementById('cartCustName').value.trim();
+            const customerPhone = document.getElementById('cartCustPhone').value.trim();
+            const address = document.getElementById('cartCustAddress').value.trim();
+            const paymentMethod = document.getElementById('cartPaymentMethod').value;
+            const senderNumber = document.getElementById('cartSenderNumber').value.trim();
+            const trxId = document.getElementById('cartTrxId').value.trim();
+
+            if (!customerName || !customerPhone || !address) {
+                alert('দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!');
+                return;
+            }
+
+            if ((paymentMethod === 'bKash' || paymentMethod === 'Nagad') && (!senderNumber || !trxId)) {
+                alert('bKash/Nagad-এর জন্য সেন্ডার নম্বর এবং Transaction ID (TrxID) আবশ্যক!');
+                return;
+            }
+
+            const orderPayload = {
+                items: cart,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                address: address,
+                paymentMethod: paymentMethod,
+                senderNumber: senderNumber,
+                trxId: trxId
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderPayload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('gc_last_phone', customerPhone);
+                    document.getElementById('trackPhoneInput').value = customerPhone;
+                    cart = [];
+                    saveCart();
+                    alert('কার্টের অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! ধন্যবাদ।');
+                    closeCartModal();
+                    trackCustomerOrders();
+                } else {
+                    alert(data.message || 'অর্ডার পাঠাতে সমস্যা হয়েছে।');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।');
+            }
+        }
+
+        async function trackCustomerOrders() {
+            const phone = document.getElementById('trackPhoneInput').value.trim();
+            const listBox = document.getElementById('customerOrdersList');
+
+            if (!phone) {
+                listBox.innerHTML = '';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/orders/customer?phone=' + encodeURIComponent(phone));
+                const orders = await res.json();
+
+                if (!Array.isArray(orders) || orders.length === 0) {
+                    listBox.innerHTML = '<p style="color:#64748b; font-size:14px;">এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।</p>';
+                    return;
+                }
+
+                listBox.innerHTML = orders.map(function(o) {
+                    const st = o.status || 'Pending';
+                    const totalVal = (o.total !== undefined ? o.total : (o.price || 0));
+                    const dCharge = (o.deliveryCharge !== undefined ? o.deliveryCharge : 0);
+                    const canCancel = st === 'Pending';
+
+                    return '<div class="order-track-card">' +
+                        '<div>' +
+                            '<strong>' + o.productName + '</strong> <small style="color:#64748b;">(' + o.date + ')</small><br>' +
+                            '<small>পরিমাণ: <b>' + (o.quantity || 1) + '</b> টি | ডেলিভারি: <b>৳ ' + dCharge + '</b> | মোট: <b style="color:#ea580c;">৳ ' + totalVal + '</b></small>' +
+                        '</div>' +
+                        '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+                            '<span class="status-pill st-' + st + '">' + st + '</span>' +
+                            (canCancel ? '<button type="button" class="cancel-order-btn" onclick="cancelCustomerOrder(\'' + o.id + '\', \'' + phone + '\')">অর্ডার ক্যান্সেল করুন</button>' : '') +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                listBox.innerHTML = '<p style="color:#dc2626; font-size:14px;">অর্ডার তথ্য আনতে সমস্যা হয়েছে।</p>';
+            }
+        }
+
+        async function cancelCustomerOrder(orderId, phone) {
+            if (!confirm('আপনি কি এই অর্ডারটি ক্যান্সেল করতে চান?')) return;
+            try {
+                const res = await fetch('/api/orders/' + orderId + '/cancel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ customerPhone: phone })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('অর্ডারটি ক্যান্সেল করা হয়েছে।');
+                    trackCustomerOrders();
+                } else {
+                    alert(data.message || 'অর্ডার ক্যান্সেল করা যায়নি।');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।');
+            }
+        }
+
+        updateCartBadge();
+        loadSettings();
+        loadProducts();
+
+        const savedPhone = localStorage.getItem('gc_last_phone');
+        if (savedPhone) {
+            document.getElementById('trackPhoneInput').value = savedPhone;
+            trackCustomerOrders();
+        }
+    </script>
+</body>
+</html>
