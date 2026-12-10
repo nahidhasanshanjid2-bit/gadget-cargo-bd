@@ -100,7 +100,6 @@
             cursor: pointer;
             margin-top: 5px;
         }
-
         .btn-submit:hover { background: var(--orange-dark); }
 
         .btn-cancel {
@@ -116,7 +115,6 @@
             display: none;
         }
 
-        /* ডেলিভারি চার্জ বার */
         .delivery-bar {
             display: flex;
             flex-wrap: wrap;
@@ -160,7 +158,6 @@
             cursor: pointer;
         }
 
-        /* ছবি রিসাইজ/ক্রপ বক্স */
         .crop-box {
             display: none;
             border: 1px dashed var(--border);
@@ -184,20 +181,9 @@
             background: #ffffff;
         }
 
-        .slider-row {
-            margin-bottom: 8px;
-        }
-
-        .slider-row label {
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 3px;
-        }
-
-        .slider-row input[type="range"] {
-            width: 100%;
-            padding: 0;
-        }
+        .slider-row { margin-bottom: 8px; }
+        .slider-row label { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+        .slider-row input[type="range"] { width: 100%; padding: 0; }
 
         .btn-add-cropped {
             width: 100%;
@@ -211,7 +197,6 @@
             font-size: 13px;
         }
 
-        /* সিলেক্টেড ছবির প্রিভিউ গ্যালারি */
         .preview-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
@@ -225,7 +210,6 @@
             padding: 6px;
             background: #f8fafc;
             text-align: center;
-            position: relative;
         }
 
         .preview-card.is-main {
@@ -253,11 +237,7 @@
             margin-bottom: 4px;
         }
 
-        .mini-actions {
-            display: flex;
-            gap: 4px;
-            justify-content: center;
-        }
+        .mini-actions { display: flex; gap: 4px; justify-content: center; }
 
         .mini-btn {
             border: none;
@@ -268,15 +248,8 @@
             font-weight: 600;
         }
 
-        .btn-set-main {
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .btn-remove-img {
-            background: var(--red);
-            color: #fff;
-        }
+        .btn-set-main { background: var(--blue); color: #fff; }
+        .btn-remove-img { background: var(--red); color: #fff; }
 
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; vertical-align: top; }
@@ -321,7 +294,6 @@
             font-weight: 700;
             margin-bottom: 6px;
         }
-
         .st-Pending { background: #fef3c7; color: #b45309; }
         .st-Delivered { background: #dcfce7; color: #15803d; }
         .st-Rejected { background: #fee2e2; color: #b91c1c; }
@@ -334,14 +306,12 @@
             margin-bottom: 6px;
             flex-wrap: wrap;
         }
-
         .status-update-row select {
             padding: 5px 8px;
             border: 1px solid var(--border);
             border-radius: 5px;
             font-size: 12px;
         }
-
         .btn-status-save {
             background: var(--green);
             color: #fff;
@@ -362,7 +332,7 @@
             <input type="password" id="adminPassField" placeholder="পাসওয়ার্ড লিখুন"
                 style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:15px;"
                 onkeydown="if(event.key==='Enter') verifyAdminLogin()">
-            <button onclick="verifyAdminLogin()"
+            <button type="button" onclick="verifyAdminLogin()"
                 style="width:100%; padding:12px; background:#ea580c; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer;">
                 প্রবেশ করুন
             </button>
@@ -375,7 +345,6 @@
         <a href="index.html">ওয়েবসাইট দেখুন &rarr;</a>
     </header>
 
-    <!-- ডেলিভারি চার্জ সেটিংস -->
     <div class="section-wrap">
         <div class="box delivery-bar">
             <div>
@@ -391,7 +360,6 @@
     </div>
 
     <div class="container">
-        <!-- বাম পাশে পণ্য যোগ / এডিট ফর্ম -->
         <div class="box">
             <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
             <form id="productForm" enctype="multipart/form-data">
@@ -415,10 +383,9 @@
                 <div class="form-group">
                     <label id="imgLabel">পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *</label>
                     <input type="file" id="pImage" accept="image/*" multiple>
-                    <small style="color:#64748b; display:block; margin-top:4px;">ছবি সিলেক্ট করে নিচে জুম/রিসাইজ করে যুক্ত করুন অথবা সরাসরি যুক্ত ছবির মধ্য থেকে Main ছবি ঠিক করুন।</small>
+                    <small style="color:#64748b; display:block; margin-top:4px;">ছবি সিলেক্ট করে নিচে জুম/রিসাইজ করে যুক্ত করুন অথবা Main ছবি ঠিক করুন।</small>
                 </div>
 
-                <!-- ছবি রিসাইজ / ক্রপ টুল -->
                 <div class="crop-box" id="cropBox">
                     <div class="crop-stage-wrap">
                         <canvas id="cropCanvas" width="400" height="400"></canvas>
@@ -438,7 +405,6 @@
                     <button type="button" class="btn-add-cropped" onclick="addCroppedImageToQueue()">এই রিসাইজ ছবিটি লিস্টে যুক্ত করুন</button>
                 </div>
 
-                <!-- যুক্ত হওয়া সব ছবির প্রিভিউ ও Main সিলেক্টর -->
                 <div class="preview-grid" id="selectedImagesPreview"></div>
 
                 <button type="submit" class="btn-submit" id="submitBtn">পণ্য আপলোড করুন</button>
@@ -446,7 +412,6 @@
             </form>
         </div>
 
-        <!-- ডান পাশে আপলোড করা পণ্যের তালিকা -->
         <div class="box">
             <h2>সব পণ্য (Edit / Delete / দাম পরিবর্তন)</h2>
             <div style="overflow-x: auto;">
@@ -465,8 +430,7 @@
         </div>
     </div>
 
-    <!-- কাস্টমার অর্ডার লিস্ট সেকশন -->
-    <div style="max-width:1200px; margin: 20px auto 50px; padding: 0 5%;">
+    <div class="section-wrap" style="margin-bottom: 50px;">
         <div class="box">
             <h2>কাস্টমার অর্ডার তালিকা (Customer Orders)</h2>
             <div style="overflow-x: auto;">
@@ -487,31 +451,43 @@
     </div>
 
     <script>
-        function getAuthHeaders(extra = {}) {
-            return {
-                ...extra,
-                'x-admin-token': sessionStorage.getItem('gc_admin_token') || ''
-            };
+        function getAuthHeaders(extra) {
+            const headers = Object.assign({}, extra || {});
+            headers['x-admin-token'] = sessionStorage.getItem('gc_admin_token') || '';
+            return headers;
         }
 
         async function verifyAdminLogin() {
-            const password = document.getElementById('adminPassField').value.trim();
+            const passEl = document.getElementById('adminPassField');
             const errBox = document.getElementById('adminLoginErr');
+            const password = passEl ? passEl.value : '';
             errBox.innerText = '';
 
-            const res = await fetch('/api/admin/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password })
-            });
-            const data = await res.json();
+            if (!password) {
+                errBox.innerText = 'পাসওয়ার্ড লিখুন!';
+                return;
+            }
 
-            if (data.success) {
-                sessionStorage.setItem('gc_admin_token', data.token);
-                document.getElementById('adminLockOverlay').style.display = 'none';
-                location.reload();
-            } else {
-                errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success && data.token) {
+                    sessionStorage.setItem('gc_admin_token', data.token);
+                    document.getElementById('adminLockOverlay').style.display = 'none';
+                    loadDeliveryCharge();
+                    loadAdminProducts();
+                    loadOrders();
+                } else {
+                    errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
+                }
+            } catch (err) {
+                console.error('Login error:', err);
+                errBox.innerText = 'সার্ভারের সাথে সংযোগ করা যাচ্ছে না!';
             }
         }
 
@@ -519,7 +495,6 @@
             document.getElementById('adminLockOverlay').style.display = 'none';
         }
 
-        // --- ডেলিভারি চার্জ ---
         async function loadDeliveryCharge() {
             try {
                 const res = await fetch('/api/settings');
@@ -527,7 +502,7 @@
                 const charge = Number(data.deliveryCharge);
                 const validCharge = Number.isFinite(charge) && charge >= 0 ? charge : 120;
                 document.getElementById('deliveryChargeInput').value = validCharge;
-                document.getElementById('currentChargeText').innerText = validCharge === 0 ? 'ফ্রি (৳ 0)' : `৳ ${validCharge}`;
+                document.getElementById('currentChargeText').innerText = validCharge === 0 ? 'ফ্রি (৳ 0)' : '৳ ' + validCharge;
             } catch (e) {
                 document.getElementById('deliveryChargeInput').value = 120;
             }
@@ -546,7 +521,7 @@
             });
             const data = await res.json();
             if (data.success) {
-                alert(charge === 0 ? 'ডেলিভারি ফ্রি সেট করা হয়েছে!' : `ডেলিভারি চার্জ ৳ ${charge} সেট করা হয়েছে!`);
+                alert(charge === 0 ? 'ডেলিভারি ফ্রি সেট করা হয়েছে!' : 'ডেলিভারি চার্জ ৳ ' + charge + ' সেট করা হয়েছে!');
                 loadDeliveryCharge();
             } else {
                 alert(data.message || 'ডেলিভারি চার্জ সেভ করা যায়নি!');
@@ -554,8 +529,7 @@
         }
 
         function saveDeliveryCharge() {
-            const val = document.getElementById('deliveryChargeInput').value;
-            updateDeliveryChargeValue(val);
+            updateDeliveryChargeValue(document.getElementById('deliveryChargeInput').value);
         }
 
         function setFreeDelivery() {
@@ -563,8 +537,6 @@
             updateDeliveryChargeValue(0);
         }
 
-        // --- ছবি রিসাইজ, মাল্টিপল ছবি ও মেইন ছবি সিলেক্টর ---
-        // প্রতিটি আইটেম: { type: 'existing' | 'file', url?: string, file?: File, preview: string }
         let selectedMediaList = [];
         let pendingFilesQueue = [];
         let activeCropImg = null;
@@ -575,8 +547,6 @@
         document.getElementById('pImage').addEventListener('change', function(e) {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
-
-            // প্রথম ছবি রিসাইজ/ক্রপ ক্যানভাসে লোড করি; বাকিগুলোও চাইলে একসাথে যুক্ত করা যাবে
             pendingFilesQueue = files;
             loadImageIntoCropper(pendingFilesQueue[0]);
         });
@@ -604,7 +574,7 @@
             const ox = parseFloat(document.getElementById('offsetXRange').value) || 0;
             const oy = parseFloat(document.getElementById('offsetYRange').value) || 0;
 
-            document.getElementById('zoomVal').innerText = `${Math.round(zoom * 100)}%`;
+            document.getElementById('zoomVal').innerText = Math.round(zoom * 100) + '%';
             document.getElementById('offsetXVal').innerText = ox;
             document.getElementById('offsetYVal').innerText = oy;
 
@@ -626,7 +596,6 @@
         function addCroppedImageToQueue() {
             if (!activeCropImg) return;
 
-            // ৮০০x৮০০ সাইজের আউটপুট ক্যানভাস তৈরি করে ফাইল সাইজ ও মাপ সমান রাখা হয়
             const outCanvas = document.createElement('canvas');
             outCanvas.width = 800;
             outCanvas.height = 800;
@@ -642,4 +611,298 @@
             const scaleToCover = Math.max(800 / activeCropImg.width, 800 / activeCropImg.height) * zoom;
             const drawW = activeCropImg.width * scaleToCover;
             const drawH = activeCropImg.height * scaleToCover;
-            const drawX = (
+            const drawX = (800 - drawW) / 2 + (ox * (800 / 220));
+            const drawY = (800 - drawH) / 2 + (oy * (800 / 220));
+
+            outCtx.drawImage(activeCropImg, drawX, drawY, drawW, drawH);
+
+            outCanvas.toBlob(function(blob) {
+                if (!blob) return;
+                const fileName = 'product-' + Date.now() + '-' + Math.round(Math.random() * 1e6) + '.jpg';
+                const resizedFile = new File([blob], fileName, { type: 'image/jpeg' });
+                const previewUrl = URL.createObjectURL(resizedFile);
+
+                selectedMediaList.push({
+                    type: 'file',
+                    file: resizedFile,
+                    preview: previewUrl
+                });
+
+                renderSelectedImagesPreview();
+
+                pendingFilesQueue.shift();
+                if (pendingFilesQueue.length > 0) {
+                    loadImageIntoCropper(pendingFilesQueue[0]);
+                } else {
+                    document.getElementById('cropBox').style.display = 'none';
+                    document.getElementById('pImage').value = '';
+                    activeCropImg = null;
+                }
+            }, 'image/jpeg', 0.86);
+        }
+
+        function setAsMainImage(index) {
+            if (index <= 0 || index >= selectedMediaList.length) return;
+            const picked = selectedMediaList.splice(index, 1)[0];
+            selectedMediaList.unshift(picked);
+            renderSelectedImagesPreview();
+        }
+
+        function removeSelectedImage(index) {
+            const target = selectedMediaList[index];
+            if (target && target.type === 'file' && target.preview) {
+                URL.revokeObjectURL(target.preview);
+            }
+            selectedMediaList.splice(index, 1);
+            renderSelectedImagesPreview();
+        }
+
+        function renderSelectedImagesPreview() {
+            const grid = document.getElementById('selectedImagesPreview');
+            if (!selectedMediaList.length) {
+                grid.innerHTML = '';
+                return;
+            }
+
+            grid.innerHTML = selectedMediaList.map(function(item, idx) {
+                return '<div class="preview-card ' + (idx === 0 ? 'is-main' : '') + '">' +
+                    '<img src="' + item.preview + '" alt="Preview ' + (idx + 1) + '">' +
+                    (idx === 0
+                        ? '<span class="main-badge">MAIN ছবি</span>'
+                        : '<button type="button" class="mini-btn btn-set-main" onclick="setAsMainImage(' + idx + ')" style="width:100%; margin-bottom:4px;">Main করুন</button>') +
+                    '<div class="mini-actions">' +
+                        '<button type="button" class="mini-btn btn-remove-img" onclick="removeSelectedImage(' + idx + ')" style="width:100%;">মুছুন</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        let productsCache = [];
+
+        function getProductImages(p) {
+            if (Array.isArray(p.images) && p.images.length > 0) return p.images;
+            if (p.image) return [p.image];
+            return [];
+        }
+
+        async function loadAdminProducts() {
+            const res = await fetch('/api/products');
+            productsCache = await res.json();
+            const tbody = document.getElementById('adminProductList');
+
+            if (!Array.isArray(productsCache) || productsCache.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">কোনো পণ্য নেই</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = productsCache.map(function(p) {
+                const imgs = getProductImages(p);
+                const mainImg = imgs[0] || '';
+                return '<tr>' +
+                    '<td>' +
+                        '<img src="' + mainImg + '" alt="' + p.name + '" class="thumb">' +
+                        (imgs.length > 1 ? '<span class="photo-count-tag">' + imgs.length + ' ছবি</span>' : '') +
+                    '</td>' +
+                    '<td><strong>' + p.name + '</strong><br><small style="color:#64748b;">' + (p.description || '') + '</small></td>' +
+                    '<td><strong>৳ ' + p.price + '</strong></td>' +
+                    '<td>' +
+                        '<div class="action-btns">' +
+                            '<button type="button" class="btn-edit" onclick="startEdit(\'' + p.id + '\')">Edit</button>' +
+                            '<button type="button" class="btn-delete" onclick="deleteProduct(\'' + p.id + '\')">Delete</button>' +
+                        '</div>' +
+                    '</td>' +
+                '</tr>';
+            }).join('');
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const editId = document.getElementById('editId').value;
+            const name = document.getElementById('pName').value.trim();
+            const price = document.getElementById('pPrice').value.trim();
+            const description = document.getElementById('pDesc').value.trim();
+
+            if (!editId && selectedMediaList.length === 0) {
+                alert('নতুন পণ্যের জন্য অন্তত একটি ছবি যুক্ত করুন!');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('price', price);
+            formData.append('description', description);
+
+            const existingUrls = [];
+            selectedMediaList.forEach(function(item) {
+                if (item.type === 'existing' && item.url) {
+                    existingUrls.push(item.url);
+                } else if (item.type === 'file' && item.file) {
+                    formData.append('images', item.file);
+                }
+            });
+
+            if (editId) {
+                formData.append('existingImages', JSON.stringify(existingUrls));
+            }
+
+            const url = editId ? '/api/products/' + editId : '/api/products';
+            const method = editId ? 'PUT' : 'POST';
+
+            const res = await fetch(url, {
+                method: method,
+                headers: getAuthHeaders(),
+                body: formData
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
+                resetForm();
+                loadAdminProducts();
+            } else {
+                alert(data.message || 'পণ্য সেভ করা যায়নি!');
+            }
+        });
+
+        function startEdit(id) {
+            const p = productsCache.find(function(item) { return item.id === id; });
+            if (!p) return;
+
+            document.getElementById('editId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pDesc').value = p.description || '';
+            document.getElementById('pImage').value = '';
+            document.getElementById('cropBox').style.display = 'none';
+
+            selectedMediaList = getProductImages(p).map(function(url) {
+                return { type: 'existing', url: url, preview: url };
+            });
+            renderSelectedImagesPreview();
+
+            document.getElementById('formTitle').innerText = 'পণ্য ও দাম এডিট করুন';
+            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি (নতুন ছবি যোগ বা Main ছবি বদলান)';
+            document.getElementById('submitBtn').innerText = 'পরিবর্তন সেভ করুন';
+            document.getElementById('cancelBtn').style.display = 'block';
+        }
+
+        function resetForm() {
+            selectedMediaList.forEach(function(item) {
+                if (item.type === 'file' && item.preview) {
+                    URL.revokeObjectURL(item.preview);
+                }
+            });
+            selectedMediaList = [];
+            pendingFilesQueue = [];
+            activeCropImg = null;
+            renderSelectedImagesPreview();
+
+            document.getElementById('cropBox').style.display = 'none';
+            document.getElementById('productForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('formTitle').innerText = 'নতুন পণ্য যোগ করুন';
+            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *';
+            document.getElementById('submitBtn').innerText = 'পণ্য আপলোড করুন';
+            document.getElementById('cancelBtn').style.display = 'none';
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
+
+            const res = await fetch('/api/products/' + id, {
+                method: 'DELETE',
+                headers: getAuthHeaders()
+            });
+            const data = await res.json();
+            if (data.success) {
+                loadAdminProducts();
+            } else {
+                alert(data.message || 'পণ্য ডিলিট করা যায়নি!');
+            }
+        }
+
+        async function loadOrders() {
+            const res = await fetch('/api/orders', {
+                headers: getAuthHeaders()
+            });
+            const orders = await res.json();
+            const tbody = document.getElementById('adminOrderList');
+
+            if (!Array.isArray(orders) || orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">এখনো কোনো অর্ডার আসেনি</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(function(o) {
+                const st = o.status || 'Pending';
+                const qty = o.quantity || 1;
+                const totalPayable = (o.total !== undefined ? o.total : (o.price || 0));
+                const dCharge = (o.deliveryCharge !== undefined ? o.deliveryCharge : 0);
+                const payDetails = o.paymentMethod !== 'Cash on Delivery'
+                    ? '<small>নম্বর: ' + (o.senderNumber || '') + '<br>TrxID: <b>' + (o.trxId || '') + '</b></small>'
+                    : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>';
+
+                return '<tr>' +
+                    '<td><small>' + o.date + '</small></td>' +
+                    '<td>' +
+                        '<strong>' + o.customerName + '</strong><br>' +
+                        'ফোন: <a href="tel:' + o.customerPhone + '">' + o.customerPhone + '</a><br>' +
+                        '<small style="color:#475569;">' + o.address + '</small>' +
+                    '</td>' +
+                    '<td>' +
+                        '<strong>' + o.productName + '</strong><br>' +
+                        '<small>পরিমাণ: <b>' + qty + '</b> টি | ডেলিভারি: <b>৳ ' + dCharge + '</b></small><br>' +
+                        '<span style="color:#f97316; font-weight:700;">মোট: ৳ ' + totalPayable + '</span>' +
+                    '</td>' +
+                    '<td><strong>' + o.paymentMethod + '</strong><br>' + payDetails + '</td>' +
+                    '<td>' +
+                        '<span class="status-badge st-' + st + '">' + st + '</span>' +
+                        '<div class="status-update-row">' +
+                            '<select id="statusSelect-' + o.id + '">' +
+                                '<option value="Pending"' + (st === 'Pending' ? ' selected' : '') + '>Pending</option>' +
+                                '<option value="Delivered"' + (st === 'Delivered' ? ' selected' : '') + '>Delivered</option>' +
+                                '<option value="Rejected"' + (st === 'Rejected' ? ' selected' : '') + '>Rejected</option>' +
+                            '</select>' +
+                            '<button type="button" class="btn-status-save" onclick="updateOrderStatus(\'' + o.id + '\')">আপডেট</button>' +
+                        '</div>' +
+                        '<button type="button" class="btn-delete" onclick="deleteOrder(\'' + o.id + '\')">মুছুন</button>' +
+                    '</td>' +
+                '</tr>';
+            }).join('');
+        }
+
+        async function updateOrderStatus(orderId) {
+            const selectEl = document.getElementById('statusSelect-' + orderId);
+            if (!selectEl) return;
+            const nextStatus = selectEl.value;
+
+            const res = await fetch('/api/orders/' + orderId + '/status', {
+                method: 'PATCH',
+                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+                body: JSON.stringify({ status: nextStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('অর্ডার স্ট্যাটাস "' + nextStatus + '" আপডেট হয়েছে!');
+                loadOrders();
+            } else {
+                alert(data.message || 'স্ট্যাটাস আপডেট করা যায়নি!');
+            }
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('এই অর্ডারটি তালিকা থেকে মুছে ফেলবেন?')) return;
+            await fetch('/api/orders/' + id, {
+                method: 'DELETE',
+                headers: getAuthHeaders()
+            });
+            loadOrders();
+        }
+
+        loadDeliveryCharge();
+        loadAdminProducts();
+        loadOrders();
+    </script>
+</body>
+</html>
