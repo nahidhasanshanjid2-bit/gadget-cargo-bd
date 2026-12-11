@@ -16,6 +16,22 @@ app.use('/uploads', express.static('uploads'));
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '98002448';
 
+const DEFAULT_CATEGORIES = [
+    'স্মার্টওয়াচ',
+    'ইয়ারবাড',
+    'চার্জার',
+    'পাওয়ার ব্যাংক',
+    'অন্যান্য'
+];
+
+const DEFAULT_SETTINGS = {
+    deliveryCharge: 120,
+    facebookUrl: '',
+    tiktokUrl: '',
+    logoUrl: '',
+    categories: DEFAULT_CATEGORIES
+};
+
 // অ্যাডমিন লগইন যাচাই
 app.post('/api/admin/login', (req, res) => {
     const { password } = req.body;
@@ -47,7 +63,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
     storage: storage,
-    limits: { fileSize: 10 * 1024 * 1024 } // সর্বোচ্চ ১০ MB প্রতি ছবি
+    limits: { fileSize: 10 * 1024 * 1024 }
 });
 
 // JSON ফাইল পড়া ও লেখার হেল্পার ফাংশন
@@ -68,10 +84,18 @@ function writeJSON(file, data) {
 }
 
 function getSettings() {
-    const settings = readJSON('settings.json', { deliveryCharge: 120 });
-    const charge = Number(settings.deliveryCharge);
+    const raw = readJSON('settings.json', DEFAULT_SETTINGS);
+    const charge = Number(raw.deliveryCharge);
+    const cats = Array.isArray(raw.categories) && raw.categories.length > 0
+        ? raw.categories.map(c => String(c).trim()).filter(Boolean)
+        : DEFAULT_CATEGORIES;
+
     return {
-        deliveryCharge: Number.isFinite(charge) && charge >= 0 ? charge : 120
+        deliveryCharge: Number.isFinite(charge) && charge >= 0 ? charge : 120,
+        facebookUrl: typeof raw.facebookUrl === 'string' ? raw.facebookUrl.trim() : '',
+        tiktokUrl: typeof raw.tiktokUrl === 'string' ? raw.tiktokUrl.trim() : '',
+        logoUrl: typeof raw.logoUrl === 'string' ? raw.logoUrl.trim() : '',
+        categories: Array.from(new Set(cats))
     };
 }
 
@@ -81,35 +105,149 @@ function normalizeProduct(p) {
         : (p.image ? [p.image] : []);
     return {
         ...p,
+        category: String(p.category || 'অন্যান্য').trim() || 'অন্যান্য',
         price: Number(p.price) || 0,
         images: imgs,
         image: imgs[0] || ''
     };
 }
 
-// --- সেটিংস / ডেলিভারি চার্জ API ---
+function generateUniqueTrackingId(existingOrders) {
+    const existingSet = new Set(existingOrders.map(o => String(o.trackingId || '').toUpperCase()));
+    let code = '';
+    do {
+        const num = Math.floor(100000 + Math.random() * 900000);
+        code = `GC-${num}`;
+    } while (existingSet.has(code));
+    return code;
+}
+
+// --- সেটিংস, সোশ্যাল লিংক, লোগো ও ক্যাটাগরি API ---
 app.get('/api/settings', (req, res) => {
     res.json(getSettings());
 });
 
 app.put('/api/settings', checkAdmin, (req, res) => {
-    const rawCharge = Number(req.body.deliveryCharge);
-    if (!Number.isFinite(rawCharge) || rawCharge < 0) {
-        return res.status(400).json({ success: false, message: 'সঠিক ডেলিভারি চার্জ দিন (0 বা তার বেশি)' });
+    const current = getSettings();
+    const body = req.body || {};
+
+    let nextCharge = current.deliveryCharge;
+    if (body.deliveryCharge !== undefined) {
+        const parsedCharge = Number(body.deliveryCharge);
+        if (!Number.isFinite(parsedCharge) || parsedCharge < 0) {
+            return res.status(400).json({ success: false, message: 'সঠিক ডেলিভারি চার্জ দিন (0 বা তার বেশি)' });
+        }
+        nextCharge = parsedCharge;
     }
-    const updated = { deliveryCharge: rawCharge };
+
+    const nextFacebook = body.facebookUrl !== undefined
+        ? String(body.facebookUrl).trim()
+        : current.facebookUrl;
+
+    const nextTiktok = body.tiktokUrl !== undefined
+        ? String(body.tiktokUrl).trim()
+        : current.tiktokUrl;
+
+    const nextLogoUrl = body.logoUrl !== undefined
+        ? String(body.logoUrl).trim()
+        : current.logoUrl;
+
+    let nextCategories = current.categories;
+    if (Array.isArray(body.categories)) {
+        const cleaned = body.categories.map(c => String(c).trim()).filter(Boolean);
+        if (cleaned.length > 0) {
+            nextCategories = Array.from(new Set(cleaned));
+        }
+    }
+
+    const updated = {
+        deliveryCharge: nextCharge,
+        facebookUrl: nextFacebook,
+        tiktokUrl: nextTiktok,
+        logoUrl: nextLogoUrl,
+        categories: nextCategories
+    };
+
     writeJSON('settings.json', updated);
     res.json({ success: true, settings: updated });
 });
 
+app.post('/api/categories', checkAdmin, (req, res) => {
+    const newCat = String((req.body && req.body.name) || '').trim();
+    if (!newCat) {
+        return res.status(400).json({ success: false, message: 'ক্যাটাগরির নাম লিখুন!' });
+    }
+    const settings = getSettings();
+    if (!settings.categories.includes(newCat)) {
+        settings.categories.push(newCat);
+        writeJSON('settings.json', settings);
+    }
+    res.json({ success: true, categories: settings.categories });
+});
+
+app.post('/api/logo', checkAdmin, upload.single('logo'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ success: false, message: 'লোগোর ছবি সিলেক্ট করুন!' });
+    }
+    const current = getSettings();
+    const updated = {
+        ...current,
+        logoUrl: `/uploads/${req.file.filename}`
+    };
+    writeJSON('settings.json', updated);
+    res.json({ success: true, logoUrl: updated.logoUrl, settings: updated });
+});
+
+app.delete('/api/logo', checkAdmin, (req, res) => {
+    const current = getSettings();
+    const updated = {
+        ...current,
+        logoUrl: ''
+    };
+    writeJSON('settings.json', updated);
+    res.json({ success: true, settings: updated });
+});
+
+// --- অ্যাড ব্যানার (800x500) API ---
+app.get('/api/ads', (req, res) => {
+    res.json(readJSON('ads.json', []));
+});
+
+app.post('/api/ads', checkAdmin, upload.single('image'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ success: false, message: 'অ্যাডের ছবি আবশ্যক!' });
+    }
+    const ads = readJSON('ads.json', []);
+    const newAd = {
+        id: Date.now().toString(),
+        title: String((req.body && req.body.title) || '').trim(),
+        link: String((req.body && req.body.link) || '').trim(),
+        image: `/uploads/${req.file.filename}`,
+        createdAt: new Date().toLocaleString('bn-BD')
+    };
+    ads.unshift(newAd);
+    writeJSON('ads.json', ads);
+    res.json({ success: true, ad: newAd, ads });
+});
+
+app.delete('/api/ads/:id', checkAdmin, (req, res) => {
+    const ads = readJSON('ads.json', []).filter(a => a.id !== req.params.id);
+    writeJSON('ads.json', ads);
+    res.json({ success: true, ads });
+});
+
 // --- প্রোডাক্ট API ---
 app.get('/api/products', (req, res) => {
-    const products = readJSON('products.json', []).map(normalizeProduct);
+    const categoryFilter = String(req.query.category || '').trim();
+    let products = readJSON('products.json', []).map(normalizeProduct);
+    if (categoryFilter && categoryFilter !== 'সব পণ্য' && categoryFilter !== 'all') {
+        products = products.filter(p => p.category === categoryFilter);
+    }
     res.json(products);
 });
 
 app.post('/api/products', checkAdmin, upload.array('images', 6), (req, res) => {
-    const { name, price, description } = req.body;
+    const { name, price, description, category } = req.body;
     const products = readJSON('products.json', []);
 
     const uploadedImages = (req.files || []).map(file => `/uploads/${file.filename}`);
@@ -120,6 +258,7 @@ app.post('/api/products', checkAdmin, upload.array('images', 6), (req, res) => {
     const newProduct = normalizeProduct({
         id: Date.now().toString(),
         name: (name || '').trim(),
+        category: (category || 'অন্যান্য').trim() || 'অন্যান্য',
         price: Number(price) || 0,
         description: (description || '').trim(),
         images: uploadedImages,
@@ -133,7 +272,7 @@ app.post('/api/products', checkAdmin, upload.array('images', 6), (req, res) => {
 
 app.put('/api/products/:id', checkAdmin, upload.array('images', 6), (req, res) => {
     const { id } = req.params;
-    const { name, price, description, existingImages } = req.body;
+    const { name, price, description, category, existingImages } = req.body;
     const products = readJSON('products.json', []);
 
     const index = products.findIndex(p => p.id === id);
@@ -161,6 +300,7 @@ app.put('/api/products/:id', checkAdmin, upload.array('images', 6), (req, res) =
     products[index] = normalizeProduct({
         ...products[index],
         name: name !== undefined ? String(name).trim() : products[index].name,
+        category: category !== undefined ? (String(category).trim() || 'অন্যান্য') : currentNormalized.category,
         price: price !== undefined ? Number(price) : products[index].price,
         description: description !== undefined ? String(description).trim() : products[index].description,
         images: finalImages.length > 0 ? finalImages : currentNormalized.images,
@@ -181,25 +321,45 @@ app.delete('/api/products/:id', checkAdmin, (req, res) => {
 
 // --- অর্ডার API ---
 app.get('/api/orders', checkAdmin, (req, res) => {
-    res.json(readJSON('orders.json', []));
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const orders = readJSON('orders.json', []);
+    if (!q) {
+        return res.json(orders);
+    }
+    const filtered = orders.filter(o => {
+        const track = String(o.trackingId || '').toLowerCase();
+        const phone = String(o.customerPhone || '').toLowerCase();
+        const name = String(o.customerName || '').toLowerCase();
+        return track.includes(q) || phone.includes(q) || name.includes(q);
+    });
+    res.json(filtered);
 });
 
-// কাস্টমার নিজের ফোন নম্বর দিয়ে অর্ডার ট্র্যাক করবে
+// কাস্টমার ফোন নম্বর বা ট্র্যাকিং ID দিয়ে নিজের অর্ডার খুঁজবে
 app.get('/api/orders/customer', (req, res) => {
     const phone = String(req.query.phone || '').trim();
+    const trackingId = String(req.query.trackingId || '').trim().toUpperCase();
+    const orders = readJSON('orders.json', []);
+
+    if (trackingId) {
+        const matchedByCode = orders.filter(o => String(o.trackingId || '').toUpperCase() === trackingId);
+        return res.json(matchedByCode);
+    }
+
     if (!phone) {
         return res.json([]);
     }
+
     const cleanTarget = phone.replace(/\D/g, '');
-    const orders = readJSON('orders.json', []);
     const matched = orders.filter(o => {
         const cleanOrderPhone = String(o.customerPhone || '').replace(/\D/g, '');
-        return cleanOrderPhone === cleanTarget || cleanOrderPhone.endsWith(cleanTarget);
+        return (cleanTarget && (cleanOrderPhone === cleanTarget || cleanOrderPhone.endsWith(cleanTarget))) ||
+               String(o.trackingId || '').toUpperCase() === phone.toUpperCase();
     });
     res.json(matched);
 });
 
-// নতুন অর্ডার তৈরি (সিঙ্গেল বা কার্ট—উভয় সাপোর্টসহ)
+// নতুন অর্ডার তৈরি
 app.post('/api/orders', (req, res) => {
     const orders = readJSON('orders.json', []);
     const { deliveryCharge } = getSettings();
@@ -235,8 +395,11 @@ app.post('/api/orders', (req, res) => {
         .map(i => `${i.name} × ${i.quantity}`)
         .join(', ');
 
+    const trackingId = generateUniqueTrackingId(orders);
+
     const newOrder = {
         id: Date.now().toString(),
+        trackingId,
         date: new Date().toLocaleString('bn-BD'),
         customerName: String(body.customerName || '').trim(),
         customerPhone: String(body.customerPhone || '').trim(),
@@ -250,13 +413,14 @@ app.post('/api/orders', (req, res) => {
         subtotal,
         deliveryCharge,
         total: totalAmount,
-        price: totalAmount, // পুরোনো ডিসপ্লের সাথে সামঞ্জস্য রাখার জন্য
-        status: 'Pending' // Pending | Delivered | Rejected | Cancelled
+        price: totalAmount,
+        status: 'Pending',
+        rejectReason: ''
     };
 
     orders.unshift(newOrder);
     writeJSON('orders.json', orders);
-    res.json({ success: true, order: newOrder });
+    res.json({ success: true, trackingId, order: newOrder });
 });
 
 // কাস্টমার নিজের Pending অর্ডার ক্যান্সেল করবে
@@ -287,11 +451,12 @@ app.post('/api/orders/:id/cancel', (req, res) => {
     res.json({ success: true, order: orders[index] });
 });
 
-// কন্ট্রোল প্যানেল থেকে অর্ডার স্ট্যাটাস আপডেট (Delivered / Rejected / Pending)
+// কন্ট্রোল প্যানেল থেকে অর্ডার স্ট্যাটাস ও Reject কমেন্ট আপডেট
 app.patch('/api/orders/:id/status', checkAdmin, (req, res) => {
     const { id } = req.params;
     const allowedStatuses = ['Pending', 'Delivered', 'Rejected', 'Cancelled'];
     const nextStatus = String(req.body.status || '').trim();
+    const rejectReason = String(req.body.rejectReason || '').trim();
 
     if (!allowedStatuses.includes(nextStatus)) {
         return res.status(400).json({ success: false, message: 'অবৈধ স্ট্যাটাস!' });
@@ -304,6 +469,12 @@ app.patch('/api/orders/:id/status', checkAdmin, (req, res) => {
     }
 
     orders[index].status = nextStatus;
+    if (nextStatus === 'Rejected') {
+        orders[index].rejectReason = rejectReason || 'শিপমেন্ট বা অর্ডারটি বাতিল করা হয়েছে।';
+    } else {
+        orders[index].rejectReason = '';
+    }
+
     writeJSON('orders.json', orders);
     res.json({ success: true, order: orders[index] });
 });
