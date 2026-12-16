@@ -75,7 +75,6 @@
         }
         .logo span { color: var(--orange); }
 
-        /* লোগোর নিচে হালকা সাদা বর্ডারসহ FB ও TikTok আইকন */
         .social-mini-bar {
             display: flex;
             align-items: center;
@@ -237,7 +236,6 @@
             box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
         }
 
-        /* ৮০০x৫০০ অ্যাড স্লাইডার + পাশের কার্ড */
         .ad-showcase-wrap {
             max-width: 1240px;
             margin: 26px auto 0;
@@ -394,7 +392,6 @@
             font-weight: 700;
         }
 
-        /* ক্যাটাগরি ফিল্টার বার */
         .category-bar {
             display: flex;
             gap: 8px;
@@ -452,6 +449,7 @@
             aspect-ratio: 1 / 1;
             background: #f1f5f9;
             overflow: hidden;
+            cursor: pointer;
         }
 
         .product-img {
@@ -511,22 +509,39 @@
             font-weight: 700;
             color: var(--navy);
             margin-bottom: 6px;
+            cursor: pointer;
             display: -webkit-box;
             -webkit-line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        .product-title:hover { color: var(--orange-dark); }
 
         .product-desc {
             font-size: 13px;
             color: var(--muted);
             margin-bottom: 12px;
+            cursor: pointer;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
             min-height: 39px;
         }
+
+        .details-link-btn {
+            background: none;
+            border: none;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-align: left;
+            width: fit-content;
+        }
+        .details-link-btn:hover { text-decoration: underline; }
 
         .price-qty-row {
             display: flex;
@@ -601,6 +616,53 @@
             font-size: 13px;
             cursor: pointer;
             box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+        }
+
+        /* প্রফেশনাল Product Details Modal */
+        .details-modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 24px 54px rgba(15, 23, 42, 0.3);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 720px) {
+            .details-grid { grid-template-columns: 1fr; }
+        }
+
+        .details-main-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .details-rich-desc {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0 18px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text);
+            max-height: 260px;
+            overflow-y: auto;
         }
 
         .track-section {
@@ -757,8 +819,8 @@
         }
         .modal-thumb.active { border-color: var(--orange); }
 
-        .selected-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-        .selected-price { font-size: 14px; font-weight: 700; color: var(--orange-dark); margin-bottom: 10px; }
+        .selected-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+        .selected-price { font-size: 20px; font-weight: 800; color: var(--orange-dark); margin-bottom: 10px; }
 
         .bill-summary {
             background: #f8fafc;
@@ -899,7 +961,6 @@
         </div>
     </section>
 
-    <!-- ৮০০x৫০০ অ্যাড স্লাইডার + পাশের প্রোমো কার্ড -->
     <section class="ad-showcase-wrap" id="adShowcaseSection" style="display:none;">
         <div class="ad-showcase-inner">
             <div class="ad-slider-box">
@@ -924,7 +985,6 @@
             <span id="productCount" class="count-badge">0 টি পণ্য</span>
         </div>
 
-        <!-- ক্যাটাগরি ফিল্টার বাটন -->
         <div class="category-bar" id="categoryFilterBar"></div>
 
         <div id="productGrid" class="product-grid"></div>
@@ -947,6 +1007,42 @@
         <p>বিশ্বস্ত অনলাইন গ্যাজেট শপ | সারা বাংলাদেশে ডেলিভারি সুবিধা।</p>
         <p class="copyright">&copy; 2026 Gadget Cargo BD</p>
     </footer>
+
+    <!-- প্রফেশনাল Product Details Modal -->
+    <div id="productDetailsModal" class="modal">
+        <div class="details-modal-content">
+            <span class="close" onclick="closeDetailsModal()">&times;</span>
+            <div class="details-grid">
+                <div>
+                    <img id="detailsMainImg" src="" alt="" class="details-main-img">
+                    <div id="detailsThumbs" class="modal-thumbs"></div>
+                </div>
+
+                <div>
+                    <span id="detailsCategory" class="product-cat-label"></span>
+                    <h2 id="detailsTitle" class="selected-title" style="font-size:22px;"></h2>
+                    <div id="detailsPrice" class="selected-price"></div>
+
+                    <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;">পণ্যের বিবরণ ও ফিচার:</div>
+                    <div id="detailsDescription" class="details-rich-desc"></div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                        <span style="font-size:14px; font-weight:700;">পরিমাণ (Quantity):</span>
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="changeDetailsQty(-1)">-</button>
+                            <span id="detailsQtyValue" class="qty-val">1</span>
+                            <button type="button" class="qty-btn" onclick="changeDetailsQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-actions" style="grid-template-columns: 1fr 1.3fr;">
+                        <button type="button" class="cart-add-btn" onclick="addFromDetailsToCart()">+ কার্টে যোগ করুন</button>
+                        <button type="button" class="order-btn" onclick="orderFromDetailsModal()">এখনই অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- সিঙ্গেল পণ্য অর্ডার পপআপ -->
     <div id="orderModal" class="modal">
@@ -1027,7 +1123,7 @@
                 </div>
                 <div class="bill-row total">
                     <span>সর্বমোট বিল:</span>
-                    <span id="cartTotalText">৳ 120</span>
+                    <span id="cartTotalText">৳ 120</strong>
                 </div>
             </div>
 
@@ -1082,6 +1178,8 @@
         let selectedCategory = 'সব পণ্য';
         let categoriesList = ['স্মার্টওয়াচ', 'ইয়ারবাড', 'চার্জার', 'পাওয়ার ব্যাংক', 'অন্যান্য'];
         let selectedProduct = null;
+        let detailsProduct = null;
+        let detailsQty = 1;
         let modalQty = 1;
         const cardQtyMap = {};
         const cardImgIndexMap = {};
@@ -1095,6 +1193,71 @@
             if (Array.isArray(p.images) && p.images.length > 0) return p.images;
             if (p.image) return [p.image];
             return [''];
+        }
+
+        function sanitizeDescriptionHtml(htmlOrText) {
+            const raw = String(htmlOrText || '').trim();
+            if (!raw) return '<span style="color:#94a3b8;">কোনো বিস্তারিত বিবরণ যুক্ত করা হয়নি।</span>';
+
+            const template = document.createElement('template');
+            template.innerHTML = raw;
+
+            const allowedTags = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'SPAN', 'BR', 'P', 'DIV', 'UL', 'OL', 'LI', 'MARK']);
+
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    return document.createTextNode(node.textContent);
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    return document.createDocumentFragment();
+                }
+
+                const tagName = node.tagName.toUpperCase();
+                if (!allowedTags.has(tagName)) {
+                    const frag = document.createDocumentFragment();
+                    Array.from(node.childNodes).forEach(function(child) {
+                        frag.appendChild(cleanNode(child));
+                    });
+                    return frag;
+                }
+
+                const cleanEl = document.createElement(tagName === 'MARK' ? 'SPAN' : tagName);
+
+                const bgColor = (node.style && (node.style.backgroundColor || node.style.background)) || '';
+                const textColor = (node.style && node.style.color) || '';
+                const fontWeight = (node.style && node.style.fontWeight) || '';
+
+                if (bgColor && bgColor !== 'transparent') {
+                    cleanEl.style.backgroundColor = bgColor;
+                    cleanEl.style.padding = '1px 4px';
+                    cleanEl.style.borderRadius = '4px';
+                }
+                if (textColor) {
+                    cleanEl.style.color = textColor;
+                }
+                if (fontWeight) {
+                    cleanEl.style.fontWeight = fontWeight;
+                }
+
+                Array.from(node.childNodes).forEach(function(child) {
+                    cleanEl.appendChild(cleanNode(child));
+                });
+
+                return cleanEl;
+            }
+
+            const wrapper = document.createElement('div');
+            Array.from(template.content.childNodes).forEach(function(child) {
+                wrapper.appendChild(cleanNode(child));
+            });
+
+            return wrapper.innerHTML.replace(/\n/g, '<br>');
+        }
+
+        function stripHtmlToPlainText(htmlOrText) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = htmlOrText || '';
+            return (tmp.textContent || tmp.innerText || '').trim();
         }
 
         function formatDeliveryText(charge) {
@@ -1256,9 +1419,10 @@
             const q = document.getElementById('searchBox').value.trim().toLowerCase();
             const filtered = allProducts.filter(function(p) {
                 const matchesCat = selectedCategory === 'সব পণ্য' || (p.category || 'অন্যান্য') === selectedCategory;
+                const plainDesc = stripHtmlToPlainText(p.description || '').toLowerCase();
                 const matchesSearch = !q ||
                     (p.name && p.name.toLowerCase().includes(q)) ||
-                    (p.description && p.description.toLowerCase().includes(q)) ||
+                    plainDesc.includes(q) ||
                     (p.category && p.category.toLowerCase().includes(q));
                 return matchesCat && matchesSearch;
             });
@@ -1280,9 +1444,10 @@
                 const activeIdx = cardImgIndexMap[p.id] || 0;
                 const currentImg = imgs[activeIdx] || imgs[0] || '';
                 const qty = cardQtyMap[p.id] || 1;
+                const plainDesc = stripHtmlToPlainText(p.description || '');
 
                 const dotsHtml = imgs.length > 1
-                    ? '<div class="card-dots">' +
+                    ? '<div class="card-dots" onclick="event.stopPropagation()">' +
                         imgs.map(function(_, i) {
                             return '<button type="button" class="card-dot ' + (i === activeIdx ? 'active' : '') + '" onclick="switchCardImage(\'' + p.id + '\', ' + i + ')" aria-label="ছবি ' + (i + 1) + '"></button>';
                         }).join('') +
@@ -1290,14 +1455,15 @@
                     : '';
 
                 return '<div class="product-card">' +
-                    '<div class="card-img-wrap">' +
+                    '<div class="card-img-wrap" onclick="openProductDetails(\'' + p.id + '\')">' +
                         '<img id="cardImg-' + p.id + '" src="' + currentImg + '" alt="' + p.name + '" class="product-img">' +
                         dotsHtml +
                     '</div>' +
                     '<div class="product-info">' +
                         '<span class="product-cat-label">' + (p.category || 'অন্যান্য') + '</span>' +
-                        '<h3 class="product-title">' + p.name + '</h3>' +
-                        '<p class="product-desc">' + (p.description || '') + '</p>' +
+                        '<h3 class="product-title" onclick="openProductDetails(\'' + p.id + '\')">' + p.name + '</h3>' +
+                        '<p class="product-desc" onclick="openProductDetails(\'' + p.id + '\')">' + plainDesc + '</p>' +
+                        '<button type="button" class="details-link-btn" onclick="openProductDetails(\'' + p.id + '\')">বিস্তারিত বিবরণ দেখুন &rarr;</button>' +
                         '<div class="price-qty-row">' +
                             '<span class="product-price">৳ ' + p.price + '</span>' +
                             '<div class="qty-box">' +
@@ -1313,6 +1479,65 @@
                     '</div>' +
                 '</div>';
             }).join('');
+        }
+
+        function openProductDetails(id) {
+            const p = allProducts.find(function(item) { return item.id === id; });
+            if (!p) return;
+
+            detailsProduct = p;
+            detailsQty = cardQtyMap[id] || 1;
+            const imgs = getProductImages(p);
+
+            document.getElementById('detailsCategory').innerText = p.category || 'অন্যান্য';
+            document.getElementById('detailsTitle').innerText = p.name;
+            document.getElementById('detailsPrice').innerText = '৳ ' + p.price;
+            document.getElementById('detailsDescription').innerHTML = sanitizeDescriptionHtml(p.description || '');
+            document.getElementById('detailsQtyValue').innerText = detailsQty;
+
+            const mainImg = document.getElementById('detailsMainImg');
+            const thumbsBox = document.getElementById('detailsThumbs');
+            mainImg.src = imgs[0] || '';
+
+            if (imgs.length > 1) {
+                thumbsBox.innerHTML = imgs.map(function(url, idx) {
+                    return '<img src="' + url + '" alt="Thumb ' + (idx + 1) + '" class="modal-thumb ' + (idx === 0 ? 'active' : '') + '" onclick="selectDetailsThumb(\'' + url + '\', this)">';
+                }).join('');
+            } else {
+                thumbsBox.innerHTML = '';
+            }
+
+            document.getElementById('productDetailsModal').style.display = 'flex';
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('productDetailsModal').style.display = 'none';
+            detailsProduct = null;
+        }
+
+        function selectDetailsThumb(url, el) {
+            document.getElementById('detailsMainImg').src = url;
+            document.querySelectorAll('#detailsThumbs .modal-thumb').forEach(function(t) { t.classList.remove('active'); });
+            el.classList.add('active');
+        }
+
+        function changeDetailsQty(delta) {
+            detailsQty = Math.max(1, detailsQty + delta);
+            document.getElementById('detailsQtyValue').innerText = detailsQty;
+        }
+
+        function addFromDetailsToCart() {
+            if (!detailsProduct) return;
+            cardQtyMap[detailsProduct.id] = detailsQty;
+            addToCart(detailsProduct.id);
+        }
+
+        function orderFromDetailsModal() {
+            if (!detailsProduct) return;
+            const id = detailsProduct.id;
+            cardQtyMap[id] = detailsQty;
+            closeDetailsModal();
+            openOrderModal(id);
         }
 
         function switchCardImage(productId, idx) {
@@ -1472,7 +1697,7 @@
 
         function selectModalThumb(url, el) {
             document.getElementById('modalMainImg').src = url;
-            document.querySelectorAll('.modal-thumb').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('#modalThumbs .modal-thumb').forEach(function(t) { t.classList.remove('active'); });
             el.classList.add('active');
         }
 
