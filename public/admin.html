@@ -102,6 +102,7 @@
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            min-width: 0;
         }
         .box h2 {
             font-size: 17px;
@@ -112,10 +113,11 @@
 
         .two-col-grid {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
+            align-items: start;
         }
-        @media (max-width: 850px) { .two-col-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .two-col-grid { grid-template-columns: 1fr; } }
 
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
@@ -181,8 +183,8 @@
         .btn-set-main { background: var(--blue); color: #fff; }
         .btn-remove-img { background: var(--red); color: #fff; }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; vertical-align: top; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
         th { background: #f8fafc; font-weight: 700; }
         .thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
         .photo-count-tag, .cat-tag { display: inline-block; margin-top: 4px; font-size: 11px; background: #e2e8f0; color: #334155; padding: 2px 6px; border-radius: 4px; }
@@ -224,7 +226,6 @@
     </header>
 
     <div class="section-wrap">
-        
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-label">মোট অর্ডার</div>
@@ -248,7 +249,6 @@
             </div>
         </div>
 
-        
         <nav class="menu-bar" aria-label="Admin Sections">
             <button type="button" class="menu-btn active" data-panel="panel-orders" onclick="openAdminPanel('panel-orders')">অর্ডার তালিকা</button>
             <button type="button" class="menu-btn" data-panel="panel-products" onclick="openAdminPanel('panel-products')">পণ্য ম্যানেজমেন্ট</button>
@@ -259,7 +259,6 @@
             <button type="button" class="menu-btn" data-panel="panel-ads" onclick="openAdminPanel('panel-ads')">অ্যাড স্লাইডার</button>
         </nav>
 
-        
         <section id="panel-orders" class="panel-section active">
             <div class="box">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
@@ -287,7 +286,6 @@
             </div>
         </section>
 
-        
         <section id="panel-products" class="panel-section">
             <div class="two-col-grid">
                 <div class="box">
@@ -340,6 +338,12 @@
                     <h2>সব পণ্য (Edit / Delete / দাম পরিবর্তন)</h2>
                     <div style="overflow-x: auto;">
                         <table>
+                            <colgroup>
+                                <col style="width: 78px;">
+                                <col>
+                                <col style="width: 84px;">
+                                <col style="width: 96px;">
+                            </colgroup>
                             <thead>
                                 <tr>
                                     <th>ছবি</th>
@@ -355,7 +359,6 @@
             </div>
         </section>
 
-        
         <section id="panel-delivery" class="panel-section">
             <div class="box" style="max-width:520px;">
                 <h2>ডেলিভারি চার্জ সেটিংস</h2>
@@ -370,7 +373,6 @@
             </div>
         </section>
 
-        
         <section id="panel-logo" class="panel-section">
             <div class="box" style="max-width:520px;">
                 <h2>কোম্পানির লোগো ও সাইজ</h2>
@@ -391,7 +393,6 @@
             </div>
         </section>
 
-        
         <section id="panel-social" class="panel-section">
             <div class="box" style="max-width:520px;">
                 <h2>Facebook, TikTok ও WhatsApp লিংক</h2>
@@ -411,7 +412,6 @@
             </div>
         </section>
 
-        
         <section id="panel-categories" class="panel-section">
             <div class="box" style="max-width:560px;">
                 <h2>ক্যাটাগরি যোগ করুন</h2>
@@ -423,7 +423,6 @@
             </div>
         </section>
 
-        
         <section id="panel-ads" class="panel-section">
             <div class="box">
                 <h2>অ্যাড স্লাইডার পোস্ট (800px × 500px)</h2>
