@@ -32,10 +32,8 @@
             flex-wrap: wrap;
             gap: 10px;
         }
-
         .admin-header h1 { font-size: 20px; }
         .admin-header h1 span { color: var(--orange); }
-
         .admin-header a {
             background: var(--orange);
             color: var(--white);
@@ -46,19 +44,14 @@
             font-size: 14px;
         }
 
-        .section-wrap {
-            max-width: 1240px;
-            margin: 22px auto;
-            padding: 0 5%;
-        }
+        .section-wrap { max-width: 1240px; margin: 22px auto; padding: 0 5%; }
 
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
             gap: 14px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
-
         .stat-card {
             background: var(--white);
             border-radius: 12px;
@@ -70,29 +63,39 @@
         .stat-card.delivered { border-left-color: var(--green); }
         .stat-card.rejected { border-left-color: var(--red); }
         .stat-card.sales { border-left-color: var(--orange); }
-
         .stat-label { font-size: 12px; font-weight: 700; color: var(--slate); margin-bottom: 6px; }
         .stat-value { font-size: 22px; font-weight: 800; color: var(--navy); }
 
-        .top-settings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 22px;
+        .menu-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--white);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .menu-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--navy);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .menu-btn:hover { border-color: var(--navy); }
+        .menu-btn.active {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
         }
 
-        .container {
-            max-width: 1240px;
-            margin: 22px auto;
-            padding: 0 5%;
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 24px;
-        }
-
-        @media (max-width: 850px) {
-            .container { grid-template-columns: 1fr; }
-        }
+        .panel-section { display: none; }
+        .panel-section.active { display: block; }
 
         .box {
             background: var(--white);
@@ -100,13 +103,19 @@
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
-
         .box h2 {
             font-size: 17px;
             margin-bottom: 14px;
             padding-bottom: 8px;
             border-bottom: 2px solid var(--bg);
         }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+        @media (max-width: 850px) { .two-col-grid { grid-template-columns: 1fr; } }
 
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
@@ -146,244 +155,51 @@
             display: none;
         }
 
-        .inline-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .inline-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .inline-row input { flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
 
-        .inline-row input {
-            flex: 1;
-            min-width: 140px;
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-        }
+        .btn-save { background: var(--blue); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .btn-green { background: var(--green); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
 
-        .btn-save {
-            background: var(--blue);
-            color: #fff;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-        }
+        .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .cat-chip { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--navy); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 
-        .btn-green {
-            background: var(--green);
-            color: #fff;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .cat-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
-        }
-
-        .cat-chip {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            color: var(--navy);
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .crop-box {
-            display: none;
-            border: 1px dashed var(--border);
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-
-        .crop-stage-wrap {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        #cropCanvas {
-            width: 220px;
-            height: 220px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #ffffff;
-        }
-
+        .crop-box { display: none; border: 1px dashed var(--border); background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+        .crop-stage-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+        #cropCanvas { width: 220px; height: 220px; border-radius: 8px; border: 1px solid var(--border); background: #ffffff; }
         .slider-row { margin-bottom: 8px; }
         .slider-row label { font-size: 12px; font-weight: 600; margin-bottom: 3px; display: block; }
         .slider-row input[type="range"] { width: 100%; padding: 0; }
+        .btn-add-cropped { width: 100%; background: var(--navy); color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
 
-        .btn-add-cropped {
-            width: 100%;
-            background: var(--navy);
-            color: #fff;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .preview-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .preview-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 6px;
-            background: #f8fafc;
-            text-align: center;
-        }
-
-        .preview-card.is-main {
-            border: 2px solid var(--orange);
-            background: #fff7ed;
-        }
-
-        .preview-card img {
-            width: 100%;
-            height: 76px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .main-badge {
-            display: inline-block;
-            font-size: 10px;
-            font-weight: 700;
-            background: var(--orange);
-            color: #fff;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-bottom: 4px;
-        }
-
-        .mini-btn {
-            border: none;
-            border-radius: 4px;
-            padding: 3px 6px;
-            font-size: 11px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: 10px; }
+        .preview-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; background: #f8fafc; text-align: center; }
+        .preview-card.is-main { border: 2px solid var(--orange); background: #fff7ed; }
+        .preview-card img { width: 100%; height: 76px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 6px; }
+        .main-badge { display: inline-block; font-size: 10px; font-weight: 700; background: var(--orange); color: #fff; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
+        .mini-btn { border: none; border-radius: 4px; padding: 3px 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
         .btn-set-main { background: var(--blue); color: #fff; }
         .btn-remove-img { background: var(--red); color: #fff; }
 
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; vertical-align: top; }
         th { background: #f8fafc; font-weight: 700; }
-
         .thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
-        .photo-count-tag, .cat-tag {
-            display: inline-block;
-            margin-top: 4px;
-            font-size: 11px;
-            background: #e2e8f0;
-            color: #334155;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
+        .photo-count-tag, .cat-tag { display: inline-block; margin-top: 4px; font-size: 11px; background: #e2e8f0; color: #334155; padding: 2px 6px; border-radius: 4px; }
         .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-        .btn-edit {
-            background: var(--blue);
-            color: white;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .btn-delete {
-            background: var(--red);
-            color: white;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-        }
+        .btn-edit { background: var(--blue); color: white; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+        .btn-delete { background: var(--red); color: white; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
 
-        .status-badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
+        .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
         .st-Pending { background: #fef3c7; color: #b45309; }
         .st-Delivered { background: #dcfce7; color: #15803d; }
         .st-Rejected { background: #fee2e2; color: #b91c1c; }
         .st-Cancelled { background: #e2e8f0; color: #334155; }
-
-        .status-update-row {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            margin-bottom: 6px;
-            flex-wrap: wrap;
-        }
-        .status-update-row select {
-            padding: 5px 8px;
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            font-size: 12px;
-        }
-        .btn-status-save {
-            background: var(--green);
-            color: #fff;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .reject-reason-input {
-            width: 100%;
-            padding: 6px 8px;
-            border: 1px solid #fca5a5;
-            background: #fef2f2;
-            border-radius: 5px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .track-code-pill {
-            display: inline-block;
-            background: #eff6ff;
-            color: var(--blue);
-            border: 1px solid #bfdbfe;
-            padding: 2px 7px;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
+        .status-update-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+        .status-update-row select { padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; font-size: 12px; }
+        .btn-status-save { background: var(--green); color: #fff; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600; }
+        .reject-reason-input { width: 100%; padding: 6px 8px; border: 1px solid #fca5a5; background: #fef2f2; border-radius: 5px; font-size: 12px; margin-bottom: 6px; }
+        .track-code-pill { display: inline-block; background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; margin-bottom: 4px; }
     </style>
 </head>
 <body>
@@ -408,6 +224,7 @@
     </header>
 
     <div class="section-wrap">
+        
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-label">মোট অর্ডার</div>
@@ -431,8 +248,116 @@
             </div>
         </div>
 
-        <div class="top-settings-grid">
+        
+        <nav class="menu-bar" aria-label="Admin Sections">
+            <button type="button" class="menu-btn active" data-panel="panel-orders" onclick="openAdminPanel('panel-orders')">অর্ডার তালিকা</button>
+            <button type="button" class="menu-btn" data-panel="panel-products" onclick="openAdminPanel('panel-products')">পণ্য ম্যানেজমেন্ট</button>
+            <button type="button" class="menu-btn" data-panel="panel-delivery" onclick="openAdminPanel('panel-delivery')">ডেলিভারি চার্জ</button>
+            <button type="button" class="menu-btn" data-panel="panel-logo" onclick="openAdminPanel('panel-logo')">লোগো ও সাইজ</button>
+            <button type="button" class="menu-btn" data-panel="panel-social" onclick="openAdminPanel('panel-social')">সোশ্যাল লিংক</button>
+            <button type="button" class="menu-btn" data-panel="panel-categories" onclick="openAdminPanel('panel-categories')">ক্যাটাগরি</button>
+            <button type="button" class="menu-btn" data-panel="panel-ads" onclick="openAdminPanel('panel-ads')">অ্যাড স্লাইডার</button>
+        </nav>
+
+        
+        <section id="panel-orders" class="panel-section active">
             <div class="box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+                    <h2 style="border:none; margin:0; padding:0;">কাস্টমার অর্ডার তালিকা (Customer Orders)</h2>
+                    <div class="inline-row">
+                        <input type="text" id="orderSearchInput" placeholder="Tracking ID (যেমন: GC-123456) বা ফোন দিয়ে খুঁজুন..." onkeyup="if(event.key==='Enter') loadOrders()">
+                        <button type="button" class="btn-save" onclick="loadOrders()">সার্চ</button>
+                        <button type="button" class="btn-cancel" style="display:inline-block; width:auto; margin:0; padding:8px 12px;" onclick="clearOrderSearch()">রিসেট</button>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tracking ID ও তারিখ</th>
+                                <th>কাস্টমার তথ্য</th>
+                                <th>পণ্য, কোয়ান্টিটি ও মোট দাম</th>
+                                <th>পেমেন্ট ও TrxID</th>
+                                <th>স্ট্যাটাস, কারণ ও অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrderList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="panel-products" class="panel-section">
+            <div class="two-col-grid">
+                <div class="box">
+                    <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+                    <form id="productForm" enctype="multipart/form-data">
+                        <input type="hidden" id="editId">
+                        <div class="form-group">
+                            <label>পণ্যের নাম *</label>
+                            <input type="text" id="pName" placeholder="যেমন: Smart Watch Ultra" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ক্যাটাগরি *</label>
+                            <select id="pCategory" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>দাম (৳) *</label>
+                            <input type="number" id="pPrice" placeholder="যেমন: 1850" required>
+                        </div>
+                        <div class="form-group">
+                            <label>পণ্যের বিবরণ</label>
+                            <textarea id="pDesc" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ বা ওয়ারেন্টি..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label id="imgLabel">পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *</label>
+                            <input type="file" id="pImage" accept="image/*" multiple>
+                        </div>
+                        <div class="crop-box" id="cropBox">
+                            <div class="crop-stage-wrap"><canvas id="cropCanvas" width="400" height="400"></canvas></div>
+                            <div class="slider-row">
+                                <label>Zoom: <span id="zoomVal">100%</span></label>
+                                <input type="range" id="zoomRange" min="0.5" max="2.5" step="0.05" value="1" oninput="drawCropPreview()">
+                            </div>
+                            <div class="slider-row">
+                                <label>X: <span id="offsetXVal">0</span></label>
+                                <input type="range" id="offsetXRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
+                            </div>
+                            <div class="slider-row">
+                                <label>Y: <span id="offsetYVal">0</span></label>
+                                <input type="range" id="offsetYRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
+                            </div>
+                            <button type="button" class="btn-add-cropped" onclick="addCroppedImageToQueue()">এই রিসাইজ ছবিটি লিস্টে যুক্ত করুন</button>
+                        </div>
+                        <div class="preview-grid" id="selectedImagesPreview"></div>
+                        <button type="submit" class="btn-submit" id="submitBtn">পণ্য আপলোড করুন</button>
+                        <button type="button" class="btn-cancel" id="cancelBtn" onclick="resetForm()">এডিট বাতিল করুন</button>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h2>সব পণ্য (Edit / Delete / দাম পরিবর্তন)</h2>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ছবি</th>
+                                    <th>নাম ও ক্যাটাগরি</th>
+                                    <th>দাম</th>
+                                    <th>অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="panel-delivery" class="panel-section">
+            <div class="box" style="max-width:520px;">
                 <h2>ডেলিভারি চার্জ সেটিংস</h2>
                 <p style="font-size:13px; color:#64748b; margin-bottom:10px;">
                     বর্তমান চার্জ: <strong id="currentChargeText">৳ 120</strong> (0 দিলে ফ্রি ডেলিভারি)
@@ -443,8 +368,11 @@
                     <button type="button" class="btn-green" onclick="setFreeDelivery()">ফ্রি (৳0)</button>
                 </div>
             </div>
+        </section>
 
-            <div class="box">
+        
+        <section id="panel-logo" class="panel-section">
+            <div class="box" style="max-width:520px;">
                 <h2>কোম্পানির লোগো ও সাইজ</h2>
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
                     <img id="adminLogoPreview" src="" alt="Logo" style="height:40px; max-width:140px; object-fit:contain; border:1px solid #cbd5e1; border-radius:6px; padding:3px; background:#fff; display:none;">
@@ -461,8 +389,11 @@
                 </div>
                 <button type="button" class="btn-green" onclick="saveLogoHeight()">লোগো সাইজ সেভ করুন</button>
             </div>
+        </section>
 
-            <div class="box">
+        
+        <section id="panel-social" class="panel-section">
+            <div class="box" style="max-width:520px;">
                 <h2>Facebook, TikTok ও WhatsApp লিংক</h2>
                 <div class="form-group">
                     <label>Facebook Page / Profile Link</label>
@@ -473,15 +404,16 @@
                     <input type="text" id="ttUrlInput" placeholder="https://tiktok.com/@youraccount">
                 </div>
                 <div class="form-group">
-                    <label>WhatsApp নম্বর বা লিংক (যেমন: 017XXXXXXXX বা wa.me/...)</label>
+                    <label>WhatsApp নম্বর বা লিংক</label>
                     <input type="text" id="waUrlInput" placeholder="017XXXXXXXX বা https://wa.me/88017...">
                 </div>
                 <button type="button" class="btn-save" onclick="saveSocialLinks()">লিংক সেভ করুন</button>
             </div>
-        </div>
+        </section>
 
-        <div class="top-settings-grid">
-            <div class="box">
+        
+        <section id="panel-categories" class="panel-section">
+            <div class="box" style="max-width:560px;">
                 <h2>ক্যাটাগরি যোগ করুন</h2>
                 <div class="inline-row">
                     <input type="text" id="newCategoryInput" placeholder="নতুন ক্যাটাগরির নাম (যেমন: Cable)">
@@ -489,7 +421,10 @@
                 </div>
                 <div class="cat-chips" id="adminCategoryChips"></div>
             </div>
+        </section>
 
+        
+        <section id="panel-ads" class="panel-section">
             <div class="box">
                 <h2>অ্যাড স্লাইডার পোস্ট (800px × 500px)</h2>
                 <div class="form-group">
@@ -501,860 +436,259 @@
                     <input type="text" id="adLinkInput" placeholder="https://...">
                 </div>
                 <div class="form-group">
-                    <label>অ্যাডের ছবি (800×500 অনুপাতের ছবি দিন) *</label>
+                    <label>অ্যাডের ছবি *</label>
                     <input type="file" id="adImageInput" accept="image/*">
                 </div>
                 <button type="button" class="btn-submit" onclick="uploadAdPost()">অ্যাড পোস্ট যুক্ত করুন</button>
                 <div id="adminAdsList" style="margin-top:14px; display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:10px;"></div>
             </div>
-        </div>
-    </div>
-
-    <div class="container">
-        <div class="box">
-            <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
-            <form id="productForm" enctype="multipart/form-data">
-                <input type="hidden" id="editId">
-
-                <div class="form-group">
-                    <label>পণ্যের নাম *</label>
-                    <input type="text" id="pName" placeholder="যেমন: Smart Watch Ultra" required>
-                </div>
-
-                <div class="form-group">
-                    <label>ক্যাটাগরি *</label>
-                    <select id="pCategory" required></select>
-                </div>
-
-                <div class="form-group">
-                    <label>দাম (৳) *</label>
-                    <input type="number" id="pPrice" placeholder="যেমন: 1850" required>
-                </div>
-
-                <div class="form-group">
-                    <label>পণ্যের বিবরণ</label>
-                    <textarea id="pDesc" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ বা ওয়ারেন্টি..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label id="imgLabel">পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *</label>
-                    <input type="file" id="pImage" accept="image/*" multiple>
-                    <small style="color:#64748b; display:block; margin-top:4px;">ছবি সিলেক্ট করে নিচে জুম/রিসাইজ করে যুক্ত করুন অথবা Main ছবি ঠিক করুন।</small>
-                </div>
-
-                <div class="crop-box" id="cropBox">
-                    <div class="crop-stage-wrap">
-                        <canvas id="cropCanvas" width="400" height="400"></canvas>
-                    </div>
-                    <div class="slider-row">
-                        <label>ছবি ছোট-বড় করুন (Zoom): <span id="zoomVal">100%</span></label>
-                        <input type="range" id="zoomRange" min="0.5" max="2.5" step="0.05" value="1" oninput="drawCropPreview()">
-                    </div>
-                    <div class="slider-row">
-                        <label>ডানে-বামে সরান (X): <span id="offsetXVal">0</span></label>
-                        <input type="range" id="offsetXRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
-                    </div>
-                    <div class="slider-row">
-                        <label>ওপরে-নিচে সরান (Y): <span id="offsetYVal">0</span></label>
-                        <input type="range" id="offsetYRange" min="-150" max="150" step="2" value="0" oninput="drawCropPreview()">
-                    </div>
-                    <button type="button" class="btn-add-cropped" onclick="addCroppedImageToQueue()">এই রিসাইজ ছবিটি লিস্টে যুক্ত করুন</button>
-                </div>
-
-                <div class="preview-grid" id="selectedImagesPreview"></div>
-
-                <button type="submit" class="btn-submit" id="submitBtn">পণ্য আপলোড করুন</button>
-                <button type="button" class="btn-cancel" id="cancelBtn" onclick="resetForm()">এডিট বাতিল করুন</button>
-            </form>
-        </div>
-
-        <div class="box">
-            <h2>সব পণ্য (Edit / Delete / দাম পরিবর্তন)</h2>
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ছবি</th>
-                            <th>নাম ও ক্যাটাগরি</th>
-                            <th>দাম</th>
-                            <th>অ্যাকশন</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminProductList"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="section-wrap" style="margin-bottom: 50px;">
-        <div class="box">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
-                <h2 style="border:none; margin:0; padding:0;">কাস্টমার অর্ডার তালিকা (Customer Orders)</h2>
-                <div class="inline-row">
-                    <input type="text" id="orderSearchInput" placeholder="Tracking ID (যেমন: GC-123456) বা ফোন দিয়ে খুঁজুন..." onkeyup="if(event.key==='Enter') loadOrders()">
-                    <button type="button" class="btn-save" onclick="loadOrders()">সার্চ</button>
-                    <button type="button" class="btn-cancel" style="display:inline-block; width:auto; margin:0; padding:8px 12px;" onclick="clearOrderSearch()">রিসেট</button>
-                </div>
-            </div>
-
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tracking ID ও তারিখ</th>
-                            <th>কাস্টমার তথ্য</th>
-                            <th>পণ্য, কোয়ান্টিটি ও মোট দাম</th>
-                            <th>পেমেন্ট ও TrxID</th>
-                            <th>স্ট্যাটাস, কারণ ও অ্যাকশন</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminOrderList"></tbody>
-                </table>
-            </div>
-        </div>
+        </section>
     </div>
 
     <script>
+        function openAdminPanel(panelId) {
+            document.querySelectorAll('.panel-section').forEach(sec => sec.classList.toggle('active', sec.id === panelId));
+            document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.panel === panelId));
+            sessionStorage.setItem('gc_admin_panel', panelId);
+        }
+
         let currentCategories = ['স্মার্টওয়াচ', 'ইয়ারবাড', 'চার্জার', 'পাওয়ার ব্যাংক', 'অন্যান্য'];
         let allOrdersCache = [];
+        let productsCache = [];
+        let selectedMediaList = [];
+        let pendingFilesQueue = [];
+        let activeCropImg = null;
+        const cropCanvas = document.getElementById('cropCanvas');
+        const cropCtx = cropCanvas.getContext('2d');
 
         function getAuthHeaders(extra) {
-            const headers = Object.assign({}, extra || {});
-            headers['x-admin-token'] = sessionStorage.getItem('gc_admin_token') || '';
-            return headers;
+            return Object.assign({}, extra || {}, { 'x-admin-token': sessionStorage.getItem('gc_admin_token') || '' });
         }
 
         async function verifyAdminLogin() {
-            const passEl = document.getElementById('adminPassField');
+            const password = document.getElementById('adminPassField').value;
             const errBox = document.getElementById('adminLoginErr');
-            const password = passEl ? passEl.value : '';
             errBox.innerText = '';
-
-            if (!password) {
-                errBox.innerText = 'পাসওয়ার্ড লিখুন!';
-                return;
-            }
-
+            if (!password) return (errBox.innerText = 'পাসওয়ার্ড লিখুন!');
             try {
                 const res = await fetch('/api/admin/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ password: password })
+                    body: JSON.stringify({ password })
                 });
                 const data = await res.json();
-
                 if (res.ok && data.success && data.token) {
                     sessionStorage.setItem('gc_admin_token', data.token);
                     document.getElementById('adminLockOverlay').style.display = 'none';
                     initAdminDashboard();
-                } else {
-                    errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
-                }
-            } catch (err) {
-                console.error('Login error:', err);
-                errBox.innerText = 'সার্ভারের সাথে সংযোগ করা যাচ্ছে না!';
-            }
+                } else errBox.innerText = data.message || 'ভুল পাসওয়ার্ড!';
+            } catch (e) { errBox.innerText = 'সার্ভারের সাথে সংযোগ করা যাচ্ছে না!'; }
         }
-
-        if (sessionStorage.getItem('gc_admin_token')) {
-            document.getElementById('adminLockOverlay').style.display = 'none';
-        }
+        if (sessionStorage.getItem('gc_admin_token')) document.getElementById('adminLockOverlay').style.display = 'none';
 
         function renderCategoryOptions(selectedVal) {
             const select = document.getElementById('pCategory');
-            const chips = document.getElementById('adminCategoryChips');
             const chosen = selectedVal || select.value || currentCategories[0] || 'অন্যান্য';
-
-            select.innerHTML = currentCategories.map(function(cat) {
-                return '<option value="' + cat + '"' + (cat === chosen ? ' selected' : '') + '>' + cat + '</option>';
-            }).join('');
-
-            chips.innerHTML = currentCategories.map(function(cat) {
-                return '<span class="cat-chip">' + cat + '</span>';
-            }).join('');
+            select.innerHTML = currentCategories.map(cat => `<option value="${cat}" ${cat === chosen ? 'selected' : ''}>${cat}</option>`).join('');
+            document.getElementById('adminCategoryChips').innerHTML = currentCategories.map(cat => `<span class="cat-chip">${cat}</span>`).join('');
         }
 
         function previewLogoHeight() {
             const h = Number(document.getElementById('logoHeightRange').value) || 34;
             document.getElementById('logoHeightVal').innerText = h;
             const logoImg = document.getElementById('adminLogoPreview');
-            if (logoImg && logoImg.src) {
-                logoImg.style.height = h + 'px';
-            }
+            if (logoImg && logoImg.src) logoImg.style.height = h + 'px';
         }
 
         async function loadSettingsData() {
-            try {
-                const res = await fetch('/api/settings');
-                const data = await res.json();
-
-                const charge = Number(data.deliveryCharge);
-                const validCharge = Number.isFinite(charge) && charge >= 0 ? charge : 120;
-                document.getElementById('deliveryChargeInput').value = validCharge;
-                document.getElementById('currentChargeText').innerText = validCharge === 0 ? 'ফ্রি (৳ 0)' : '৳ ' + validCharge;
-
-                document.getElementById('fbUrlInput').value = data.facebookUrl || '';
-                document.getElementById('ttUrlInput').value = data.tiktokUrl || '';
-                document.getElementById('waUrlInput').value = data.whatsappUrl || '';
-
-                const h = Number(data.logoHeight) || 34;
-                document.getElementById('logoHeightRange').value = h;
-                document.getElementById('logoHeightVal').innerText = h;
-
-                const logoImg = document.getElementById('adminLogoPreview');
-                const logoStatus = document.getElementById('adminLogoStatus');
-                if (data.logoUrl) {
-                    logoImg.src = data.logoUrl;
-                    logoImg.style.height = h + 'px';
-                    logoImg.style.display = 'inline-block';
-                    logoStatus.innerText = 'লোগো সক্রিয় আছে';
-                } else {
-                    logoImg.removeAttribute('src');
-                    logoImg.style.display = 'none';
-                    logoStatus.innerText = 'লোগো সেট করা নেই';
-                }
-
-                if (Array.isArray(data.categories) && data.categories.length > 0) {
-                    currentCategories = data.categories;
-                }
-                renderCategoryOptions();
-            } catch (e) {
-                console.error('Settings load error:', e);
-            }
-        }
-
-        async function saveLogoHeight() {
-            const logoHeight = Number(document.getElementById('logoHeightRange').value) || 34;
-            const res = await fetch('/api/settings', {
-                method: 'PUT',
-                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({ logoHeight: logoHeight })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('লোগোর সাইজ ' + logoHeight + 'px সেভ হয়েছে!');
-                loadSettingsData();
+            const data = await (await fetch('/api/settings')).json();
+            const charge = Number(data.deliveryCharge);
+            const validCharge = Number.isFinite(charge) && charge >= 0 ? charge : 120;
+            document.getElementById('deliveryChargeInput').value = validCharge;
+            document.getElementById('currentChargeText').innerText = validCharge === 0 ? 'ফ্রি (৳ 0)' : '৳ ' + validCharge;
+            document.getElementById('fbUrlInput').value = data.facebookUrl || '';
+            document.getElementById('ttUrlInput').value = data.tiktokUrl || '';
+            document.getElementById('waUrlInput').value = data.whatsappUrl || '';
+            const h = Number(data.logoHeight) || 34;
+            document.getElementById('logoHeightRange').value = h;
+            document.getElementById('logoHeightVal').innerText = h;
+            const logoImg = document.getElementById('adminLogoPreview');
+            const logoStatus = document.getElementById('adminLogoStatus');
+            if (data.logoUrl) {
+                logoImg.src = data.logoUrl; logoImg.style.height = h + 'px'; logoImg.style.display = 'inline-block';
+                logoStatus.innerText = 'লোগো সক্রিয় আছে';
             } else {
-                alert(data.message || 'লোগো সাইজ সেভ করা যায়নি!');
+                logoImg.removeAttribute('src'); logoImg.style.display = 'none'; logoStatus.innerText = 'লোগো সেট করা নেই';
             }
+            if (Array.isArray(data.categories) && data.categories.length > 0) currentCategories = data.categories;
+            renderCategoryOptions();
         }
 
-        async function updateDeliveryChargeValue(chargeVal) {
-            const charge = Number(chargeVal);
-            if (!Number.isFinite(charge) || charge < 0) {
-                alert('সঠিক ডেলিভারি চার্জ দিন (0 বা তার বেশি)');
-                return;
-            }
-            const res = await fetch('/api/settings', {
-                method: 'PUT',
-                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({ deliveryCharge: charge })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert(charge === 0 ? 'ডেলিভারি ফ্রি সেট করা হয়েছে!' : 'ডেলিভারি চার্জ ৳ ' + charge + ' সেট করা হয়েছে!');
-                loadSettingsData();
-            } else {
-                alert(data.message || 'ডেলিভারি চার্জ সেভ করা যায়নি!');
-            }
+        async function saveSettingsPatch(payload, msg) {
+            const data = await (await fetch('/api/settings', { method: 'PUT', headers: getAuthHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload) })).json();
+            if (data.success) { alert(msg); loadSettingsData(); } else alert(data.message || 'সেভ করা যায়নি!');
         }
-
-        function saveDeliveryCharge() {
-            updateDeliveryChargeValue(document.getElementById('deliveryChargeInput').value);
-        }
-
-        function setFreeDelivery() {
-            document.getElementById('deliveryChargeInput').value = 0;
-            updateDeliveryChargeValue(0);
-        }
-
-        async function saveSocialLinks() {
-            const facebookUrl = document.getElementById('fbUrlInput').value.trim();
-            const tiktokUrl = document.getElementById('ttUrlInput').value.trim();
-            const whatsappUrl = document.getElementById('waUrlInput').value.trim();
-
-            const res = await fetch('/api/settings', {
-                method: 'PUT',
-                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({ facebookUrl: facebookUrl, tiktokUrl: tiktokUrl, whatsappUrl: whatsappUrl })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('Facebook, TikTok ও WhatsApp লিংক সেভ হয়েছে!');
-                loadSettingsData();
-            } else {
-                alert(data.message || 'লিংক সেভ করা যায়নি!');
-            }
-        }
+        function saveLogoHeight() { saveSettingsPatch({ logoHeight: Number(document.getElementById('logoHeightRange').value) || 34 }, 'লোগোর সাইজ সেভ হয়েছে!'); }
+        function saveDeliveryCharge() { const c = Number(document.getElementById('deliveryChargeInput').value); if (!Number.isFinite(c) || c < 0) return alert('সঠিক চার্জ দিন'); saveSettingsPatch({ deliveryCharge: c }, c === 0 ? 'ডেলিভারি ফ্রি সেট হয়েছে!' : `ডেলিভারি চার্জ ৳ ${c} সেট হয়েছে!`); }
+        function setFreeDelivery() { document.getElementById('deliveryChargeInput').value = 0; saveSettingsPatch({ deliveryCharge: 0 }, 'ডেলিভারি ফ্রি সেট হয়েছে!'); }
+        function saveSocialLinks() { saveSettingsPatch({ facebookUrl: document.getElementById('fbUrlInput').value.trim(), tiktokUrl: document.getElementById('ttUrlInput').value.trim(), whatsappUrl: document.getElementById('waUrlInput').value.trim() }, 'লিংক সেভ হয়েছে!'); }
 
         async function uploadCompanyLogo() {
-            const fileInput = document.getElementById('logoFileInput');
-            const file = fileInput && fileInput.files[0];
-            if (!file) {
-                alert('আগে লোগোর একটি ছবি সিলেক্ট করুন!');
-                return;
-            }
-            const fd = new FormData();
-            fd.append('logo', file);
-
-            const res = await fetch('/api/logo', {
-                method: 'POST',
-                headers: getAuthHeaders(),
-                body: fd
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('কোম্পানির লোগো আপডেট হয়েছে!');
-                fileInput.value = '';
-                loadSettingsData();
-            } else {
-                alert(data.message || 'লোগো আপলোড করা যায়নি!');
-            }
+            const file = document.getElementById('logoFileInput').files[0];
+            if (!file) return alert('লোগোর ছবি সিলেক্ট করুন!');
+            const fd = new FormData(); fd.append('logo', file);
+            const data = await (await fetch('/api/logo', { method: 'POST', headers: getAuthHeaders(), body: fd })).json();
+            if (data.success) { alert('লোগো আপডেট হয়েছে!'); document.getElementById('logoFileInput').value = ''; loadSettingsData(); }
         }
-
         async function removeCompanyLogo() {
             if (!confirm('বর্তমান লোগো রিমুভ করবেন?')) return;
-            const res = await fetch('/api/logo', {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('লোগো রিমুভ করা হয়েছে!');
-                loadSettingsData();
-            }
+            if ((await (await fetch('/api/logo', { method: 'DELETE', headers: getAuthHeaders() })).json()).success) loadSettingsData();
         }
-
         async function addNewCategory() {
-            const input = document.getElementById('newCategoryInput');
-            const name = input.value.trim();
-            if (!name) {
-                alert('ক্যাটাগরির নাম লিখুন!');
-                return;
-            }
-            const res = await fetch('/api/categories', {
-                method: 'POST',
-                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({ name: name })
-            });
-            const data = await res.json();
-            if (data.success) {
-                input.value = '';
-                currentCategories = data.categories || currentCategories;
-                renderCategoryOptions(name);
-                alert('নতুন ক্যাটাগরি "' + name + '" যুক্ত হয়েছে!');
-            } else {
-                alert(data.message || 'ক্যাটাগরি যোগ করা যায়নি!');
-            }
+            const name = document.getElementById('newCategoryInput').value.trim();
+            if (!name) return alert('ক্যাটাগরির নাম লিখুন!');
+            const data = await (await fetch('/api/categories', { method: 'POST', headers: getAuthHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ name }) })).json();
+            if (data.success) { document.getElementById('newCategoryInput').value = ''; currentCategories = data.categories || currentCategories; renderCategoryOptions(name); }
         }
 
         async function uploadAdPost() {
-            const title = document.getElementById('adTitleInput').value.trim();
-            const link = document.getElementById('adLinkInput').value.trim();
-            const fileInput = document.getElementById('adImageInput');
-            const file = fileInput && fileInput.files[0];
-
-            if (!file) {
-                alert('অ্যাডের জন্য একটি ছবি সিলেক্ট করুন!');
-                return;
-            }
-
+            const file = document.getElementById('adImageInput').files[0];
+            if (!file) return alert('অ্যাডের ছবি সিলেক্ট করুন!');
             const fd = new FormData();
-            fd.append('title', title);
-            fd.append('link', link);
+            fd.append('title', document.getElementById('adTitleInput').value.trim());
+            fd.append('link', document.getElementById('adLinkInput').value.trim());
             fd.append('image', file);
-
-            const res = await fetch('/api/ads', {
-                method: 'POST',
-                headers: getAuthHeaders(),
-                body: fd
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('নতুন অ্যাড পোস্ট যুক্ত হয়েছে!');
-                document.getElementById('adTitleInput').value = '';
-                document.getElementById('adLinkInput').value = '';
-                fileInput.value = '';
-                loadAdminAds();
-            } else {
-                alert(data.message || 'অ্যাড যুক্ত করা যায়নি!');
-            }
+            const data = await (await fetch('/api/ads', { method: 'POST', headers: getAuthHeaders(), body: fd })).json();
+            if (data.success) { alert('অ্যাড যুক্ত হয়েছে!'); document.getElementById('adTitleInput').value = document.getElementById('adLinkInput').value = document.getElementById('adImageInput').value = ''; loadAdminAds(); }
         }
-
         async function loadAdminAds() {
-            const res = await fetch('/api/ads');
-            const ads = await res.json();
+            const ads = await (await fetch('/api/ads')).json();
             const box = document.getElementById('adminAdsList');
-            if (!box) return;
-
-            if (!Array.isArray(ads) || ads.length === 0) {
-                box.innerHTML = '<p style="color:#64748b; font-size:13px;">এখনো কোনো অ্যাড পোস্ট নেই।</p>';
-                return;
-            }
-
-            box.innerHTML = ads.map(function(ad) {
-                return '<div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px; background:#f8fafc;">' +
-                    '<img src="' + ad.image + '" alt="' + (ad.title || 'Ad') + '" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:6px;">' +
-                    '<div style="font-size:12px; font-weight:700; margin-bottom:6px;">' + (ad.title || 'অ্যাড ব্যানার') + '</div>' +
-                    '<button type="button" class="btn-delete" onclick="deleteAdPost(\'' + ad.id + '\')">ডিলিট</button>' +
-                '</div>';
-            }).join('');
+            box.innerHTML = Array.isArray(ads) && ads.length ? ads.map(ad => `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#f8fafc;"><img src="${ad.image}" style="width:100%;height:95px;object-fit:cover;border-radius:6px;margin-bottom:6px;"><div style="font-size:12px;font-weight:700;margin-bottom:6px;">${ad.title || 'অ্যাড ব্যানার'}</div><button type="button" class="btn-delete" onclick="deleteAdPost('${ad.id}')">ডিলিট</button></div>`).join('') : '<p style="color:#64748b;font-size:13px;">কোনো অ্যাড নেই।</p>';
         }
+        async function deleteAdPost(id) { if (confirm('মুছে ফেলবেন?') && (await (await fetch('/api/ads/' + id, { method: 'DELETE', headers: getAuthHeaders() })).json()).success) loadAdminAds(); }
 
-        async function deleteAdPost(id) {
-            if (!confirm('এই অ্যাড পোস্টটি মুছে ফেলবেন?')) return;
-            const res = await fetch('/api/ads/' + id, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            const data = await res.json();
-            if (data.success) {
-                loadAdminAds();
-            }
-        }
-
-        let selectedMediaList = [];
-        let pendingFilesQueue = [];
-        let activeCropImg = null;
-
-        const cropCanvas = document.getElementById('cropCanvas');
-        const cropCtx = cropCanvas.getContext('2d');
-
-        document.getElementById('pImage').addEventListener('change', function(e) {
-            const files = Array.from(e.target.files || []);
-            if (!files.length) return;
-            pendingFilesQueue = files;
-            loadImageIntoCropper(pendingFilesQueue[0]);
-        });
-
+        document.getElementById('pImage').addEventListener('change', e => { const files = Array.from(e.target.files || []); if (files.length) { pendingFilesQueue = files; loadImageIntoCropper(pendingFilesQueue[0]); } });
         function loadImageIntoCropper(file) {
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                const img = new Image();
-                img.onload = function() {
-                    activeCropImg = img;
-                    document.getElementById('zoomRange').value = 1;
-                    document.getElementById('offsetXRange').value = 0;
-                    document.getElementById('offsetYRange').value = 0;
-                    document.getElementById('cropBox').style.display = 'block';
-                    drawCropPreview();
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+            const r = new FileReader();
+            r.onload = ev => { const img = new Image(); img.onload = () => { activeCropImg = img; document.getElementById('zoomRange').value = 1; document.getElementById('offsetXRange').value = document.getElementById('offsetYRange').value = 0; document.getElementById('cropBox').style.display = 'block'; drawCropPreview(); }; img.src = ev.target.result; };
+            r.readAsDataURL(file);
         }
-
         function drawCropPreview() {
             if (!activeCropImg) return;
-            const zoom = parseFloat(document.getElementById('zoomRange').value) || 1;
-            const ox = parseFloat(document.getElementById('offsetXRange').value) || 0;
-            const oy = parseFloat(document.getElementById('offsetYRange').value) || 0;
-
-            document.getElementById('zoomVal').innerText = Math.round(zoom * 100) + '%';
-            document.getElementById('offsetXVal').innerText = ox;
-            document.getElementById('offsetYVal').innerText = oy;
-
-            const cw = cropCanvas.width;
-            const ch = cropCanvas.height;
-            cropCtx.clearRect(0, 0, cw, ch);
-            cropCtx.fillStyle = '#ffffff';
-            cropCtx.fillRect(0, 0, cw, ch);
-
-            const scaleToCover = Math.max(cw / activeCropImg.width, ch / activeCropImg.height) * zoom;
-            const drawW = activeCropImg.width * scaleToCover;
-            const drawH = activeCropImg.height * scaleToCover;
-            const drawX = (cw - drawW) / 2 + (ox * (cw / 220));
-            const drawY = (ch - drawH) / 2 + (oy * (ch / 220));
-
-            cropCtx.drawImage(activeCropImg, drawX, drawY, drawW, drawH);
+            const z = +document.getElementById('zoomRange').value || 1, ox = +document.getElementById('offsetXRange').value || 0, oy = +document.getElementById('offsetYRange').value || 0;
+            document.getElementById('zoomVal').innerText = Math.round(z * 100) + '%'; document.getElementById('offsetXVal').innerText = ox; document.getElementById('offsetYVal').innerText = oy;
+            cropCtx.clearRect(0, 0, 400, 400); cropCtx.fillStyle = '#fff'; cropCtx.fillRect(0, 0, 400, 400);
+            const s = Math.max(400 / activeCropImg.width, 400 / activeCropImg.height) * z, w = activeCropImg.width * s, h = activeCropImg.height * s;
+            cropCtx.drawImage(activeCropImg, (400 - w) / 2 + ox * (400 / 220), (400 - h) / 2 + oy * (400 / 220), w, h);
         }
-
         function addCroppedImageToQueue() {
             if (!activeCropImg) return;
-
-            const outCanvas = document.createElement('canvas');
-            outCanvas.width = 800;
-            outCanvas.height = 800;
-            const outCtx = outCanvas.getContext('2d');
-
-            const zoom = parseFloat(document.getElementById('zoomRange').value) || 1;
-            const ox = parseFloat(document.getElementById('offsetXRange').value) || 0;
-            const oy = parseFloat(document.getElementById('offsetYRange').value) || 0;
-
-            outCtx.fillStyle = '#ffffff';
-            outCtx.fillRect(0, 0, 800, 800);
-
-            const scaleToCover = Math.max(800 / activeCropImg.width, 800 / activeCropImg.height) * zoom;
-            const drawW = activeCropImg.width * scaleToCover;
-            const drawH = activeCropImg.height * scaleToCover;
-            const drawX = (800 - drawW) / 2 + (ox * (800 / 220));
-            const drawY = (800 - drawH) / 2 + (oy * (800 / 220));
-
-            outCtx.drawImage(activeCropImg, drawX, drawY, drawW, drawH);
-
-            outCanvas.toBlob(function(blob) {
+            const out = document.createElement('canvas'); out.width = out.height = 800; const ctx = out.getContext('2d');
+            const z = +document.getElementById('zoomRange').value || 1, ox = +document.getElementById('offsetXRange').value || 0, oy = +document.getElementById('offsetYRange').value || 0;
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 800, 800);
+            const s = Math.max(800 / activeCropImg.width, 800 / activeCropImg.height) * z, w = activeCropImg.width * s, h = activeCropImg.height * s;
+            ctx.drawImage(activeCropImg, (800 - w) / 2 + ox * (800 / 220), (800 - h) / 2 + oy * (800 / 220), w, h);
+            out.toBlob(blob => {
                 if (!blob) return;
-                const fileName = 'product-' + Date.now() + '-' + Math.round(Math.random() * 1e6) + '.jpg';
-                const resizedFile = new File([blob], fileName, { type: 'image/jpeg' });
-                const previewUrl = URL.createObjectURL(resizedFile);
-
-                selectedMediaList.push({
-                    type: 'file',
-                    file: resizedFile,
-                    preview: previewUrl
-                });
-
+                const file = new File([blob], `product-${Date.now()}.jpg`, { type: 'image/jpeg' });
+                selectedMediaList.push({ type: 'file', file, preview: URL.createObjectURL(file) });
                 renderSelectedImagesPreview();
-
                 pendingFilesQueue.shift();
-                if (pendingFilesQueue.length > 0) {
-                    loadImageIntoCropper(pendingFilesQueue[0]);
-                } else {
-                    document.getElementById('cropBox').style.display = 'none';
-                    document.getElementById('pImage').value = '';
-                    activeCropImg = null;
-                }
+                if (pendingFilesQueue.length) loadImageIntoCropper(pendingFilesQueue[0]);
+                else { document.getElementById('cropBox').style.display = 'none'; document.getElementById('pImage').value = ''; activeCropImg = null; }
             }, 'image/jpeg', 0.86);
         }
-
-        function setAsMainImage(index) {
-            if (index <= 0 || index >= selectedMediaList.length) return;
-            const picked = selectedMediaList.splice(index, 1)[0];
-            selectedMediaList.unshift(picked);
-            renderSelectedImagesPreview();
-        }
-
-        function removeSelectedImage(index) {
-            const target = selectedMediaList[index];
-            if (target && target.type === 'file' && target.preview) {
-                URL.revokeObjectURL(target.preview);
-            }
-            selectedMediaList.splice(index, 1);
-            renderSelectedImagesPreview();
-        }
-
+        function setAsMainImage(i) { if (i > 0) { selectedMediaList.unshift(selectedMediaList.splice(i, 1)[0]); renderSelectedImagesPreview(); } }
+        function removeSelectedImage(i) { const t = selectedMediaList[i]; if (t && t.type === 'file' && t.preview) URL.revokeObjectURL(t.preview); selectedMediaList.splice(i, 1); renderSelectedImagesPreview(); }
         function renderSelectedImagesPreview() {
-            const grid = document.getElementById('selectedImagesPreview');
-            if (!selectedMediaList.length) {
-                grid.innerHTML = '';
-                return;
-            }
-
-            grid.innerHTML = selectedMediaList.map(function(item, idx) {
-                return '<div class="preview-card ' + (idx === 0 ? 'is-main' : '') + '">' +
-                    '<img src="' + item.preview + '" alt="Preview ' + (idx + 1) + '">' +
-                    (idx === 0
-                        ? '<span class="main-badge">MAIN ছবি</span>'
-                        : '<button type="button" class="mini-btn btn-set-main" onclick="setAsMainImage(' + idx + ')" style="width:100%; margin-bottom:4px;">Main করুন</button>') +
-                    '<div class="mini-actions">' +
-                        '<button type="button" class="mini-btn btn-remove-img" onclick="removeSelectedImage(' + idx + ')" style="width:100%;">মুছুন</button>' +
-                    '</div>' +
-                '</div>';
-            }).join('');
+            document.getElementById('selectedImagesPreview').innerHTML = selectedMediaList.map((item, idx) => `<div class="preview-card ${idx === 0 ? 'is-main' : ''}"><img src="${item.preview}">${idx === 0 ? '<span class="main-badge">MAIN ছবি</span>' : `<button type="button" class="mini-btn btn-set-main" onclick="setAsMainImage(${idx})" style="width:100%;margin-bottom:4px;">Main করুন</button>`}<button type="button" class="mini-btn btn-remove-img" onclick="removeSelectedImage(${idx})" style="width:100%;">মুছুন</button></div>`).join('');
         }
-
-        let productsCache = [];
-
-        function getProductImages(p) {
-            if (Array.isArray(p.images) && p.images.length > 0) return p.images;
-            if (p.image) return [p.image];
-            return [];
-        }
+        function getProductImages(p) { return Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []); }
 
         async function loadAdminProducts() {
-            const res = await fetch('/api/products');
-            productsCache = await res.json();
+            productsCache = await (await fetch('/api/products')).json();
             const tbody = document.getElementById('adminProductList');
-
-            if (!Array.isArray(productsCache) || productsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">কোনো পণ্য নেই</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = productsCache.map(function(p) {
+            tbody.innerHTML = Array.isArray(productsCache) && productsCache.length ? productsCache.map(p => {
                 const imgs = getProductImages(p);
-                const mainImg = imgs[0] || '';
-                return '<tr>' +
-                    '<td>' +
-                        '<img src="' + mainImg + '" alt="' + p.name + '" class="thumb">' +
-                        (imgs.length > 1 ? '<span class="photo-count-tag">' + imgs.length + ' ছবি</span>' : '') +
-                    '</td>' +
-                    '<td>' +
-                        '<strong>' + p.name + '</strong> <span class="cat-tag">' + (p.category || 'অন্যান্য') + '</span><br>' +
-                        '<small style="color:#64748b;">' + (p.description || '') + '</small>' +
-                    '</td>' +
-                    '<td><strong>৳ ' + p.price + '</strong></td>' +
-                    '<td>' +
-                        '<div class="action-btns">' +
-                            '<button type="button" class="btn-edit" onclick="startEdit(\'' + p.id + '\')">Edit</button>' +
-                            '<button type="button" class="btn-delete" onclick="deleteProduct(\'' + p.id + '\')">Delete</button>' +
-                        '</div>' +
-                    '</td>' +
-                '</tr>';
-            }).join('');
+                return `<tr><td><img src="${imgs[0] || ''}" class="thumb">${imgs.length > 1 ? `<span class="photo-count-tag">${imgs.length} ছবি</span>` : ''}</td><td><strong>${p.name}</strong> <span class="cat-tag">${p.category || 'অন্যান্য'}</span><br><small style="color:#64748b;">${p.description || ''}</small></td><td><strong>৳ ${p.price}</strong></td><td><div class="action-btns"><button type="button" class="btn-edit" onclick="startEdit('${p.id}')">Edit</button><button type="button" class="btn-delete" onclick="deleteProduct('${p.id}')">Delete</button></div></td></tr>`;
+            }).join('') : '<tr><td colspan="4" style="text-align:center;padding:20px;">কোনো পণ্য নেই</td></tr>';
         }
 
-        document.getElementById('productForm').addEventListener('submit', async function(e) {
+        document.getElementById('productForm').addEventListener('submit', async e => {
             e.preventDefault();
-
             const editId = document.getElementById('editId').value;
-            const name = document.getElementById('pName').value.trim();
-            const category = document.getElementById('pCategory').value;
-            const price = document.getElementById('pPrice').value.trim();
-            const description = document.getElementById('pDesc').value.trim();
-
-            if (!editId && selectedMediaList.length === 0) {
-                alert('নতুন পণ্যের জন্য অন্তত একটি ছবি যুক্ত করুন!');
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('name', name);
-            formData.append('category', category);
-            formData.append('price', price);
-            formData.append('description', description);
-
-            const existingUrls = [];
-            selectedMediaList.forEach(function(item) {
-                if (item.type === 'existing' && item.url) {
-                    existingUrls.push(item.url);
-                } else if (item.type === 'file' && item.file) {
-                    formData.append('images', item.file);
-                }
-            });
-
-            if (editId) {
-                formData.append('existingImages', JSON.stringify(existingUrls));
-            }
-
-            const url = editId ? '/api/products/' + editId : '/api/products';
-            const method = editId ? 'PUT' : 'POST';
-
-            const res = await fetch(url, {
-                method: method,
-                headers: getAuthHeaders(),
-                body: formData
-            });
-
-            const data = await res.json();
-            if (data.success) {
-                alert(editId ? 'পণ্য আপডেট হয়েছে!' : 'নতুন পণ্য আপলোড হয়েছে!');
-                resetForm();
-                loadAdminProducts();
-            } else {
-                alert(data.message || 'পণ্য সেভ করা যায়নি!');
-            }
+            if (!editId && !selectedMediaList.length) return alert('অন্তত একটি ছবি যুক্ত করুন!');
+            const fd = new FormData();
+            fd.append('name', document.getElementById('pName').value.trim());
+            fd.append('category', document.getElementById('pCategory').value);
+            fd.append('price', document.getElementById('pPrice').value.trim());
+            fd.append('description', document.getElementById('pDesc').value.trim());
+            const existing = [];
+            selectedMediaList.forEach(item => item.type === 'existing' ? existing.push(item.url) : fd.append('images', item.file));
+            if (editId) fd.append('existingImages', JSON.stringify(existing));
+            const data = await (await fetch(editId ? '/api/products/' + editId : '/api/products', { method: editId ? 'PUT' : 'POST', headers: getAuthHeaders(), body: fd })).json();
+            if (data.success) { alert(editId ? 'আপডেট হয়েছে!' : 'আপলোড হয়েছে!'); resetForm(); loadAdminProducts(); }
         });
 
         function startEdit(id) {
-            const p = productsCache.find(function(item) { return item.id === id; });
-            if (!p) return;
-
+            const p = productsCache.find(x => x.id === id); if (!p) return;
             document.getElementById('editId').value = p.id;
             document.getElementById('pName').value = p.name;
             renderCategoryOptions(p.category || 'অন্যান্য');
             document.getElementById('pPrice').value = p.price;
             document.getElementById('pDesc').value = p.description || '';
-            document.getElementById('pImage').value = '';
-            document.getElementById('cropBox').style.display = 'none';
-
-            selectedMediaList = getProductImages(p).map(function(url) {
-                return { type: 'existing', url: url, preview: url };
-            });
+            selectedMediaList = getProductImages(p).map(url => ({ type: 'existing', url, preview: url }));
             renderSelectedImagesPreview();
-
             document.getElementById('formTitle').innerText = 'পণ্য ও দাম এডিট করুন';
-            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি (নতুন ছবি যোগ বা Main ছবি বদলান)';
             document.getElementById('submitBtn').innerText = 'পরিবর্তন সেভ করুন';
             document.getElementById('cancelBtn').style.display = 'block';
         }
-
         function resetForm() {
-            selectedMediaList.forEach(function(item) {
-                if (item.type === 'file' && item.preview) {
-                    URL.revokeObjectURL(item.preview);
-                }
-            });
-            selectedMediaList = [];
-            pendingFilesQueue = [];
-            activeCropImg = null;
-            renderSelectedImagesPreview();
-
-            document.getElementById('cropBox').style.display = 'none';
-            document.getElementById('productForm').reset();
-            document.getElementById('editId').value = '';
-            renderCategoryOptions();
-            document.getElementById('formTitle').innerText = 'নতুন পণ্য যোগ করুন';
-            document.getElementById('imgLabel').innerText = 'পণ্যের ছবি (একাধিক সিলেক্ট করা যাবে) *';
-            document.getElementById('submitBtn').innerText = 'পণ্য আপলোড করুন';
-            document.getElementById('cancelBtn').style.display = 'none';
+            selectedMediaList.forEach(t => { if (t.type === 'file' && t.preview) URL.revokeObjectURL(t.preview); });
+            selectedMediaList = []; pendingFilesQueue = []; activeCropImg = null; renderSelectedImagesPreview();
+            document.getElementById('cropBox').style.display = 'none'; document.getElementById('productForm').reset(); document.getElementById('editId').value = '';
+            renderCategoryOptions(); document.getElementById('formTitle').innerText = 'নতুন পণ্য যোগ করুন'; document.getElementById('submitBtn').innerText = 'পণ্য আপলোড করুন'; document.getElementById('cancelBtn').style.display = 'none';
         }
-
-        async function deleteProduct(id) {
-            if (!confirm('আপনি কি এই পণ্যটি ডিলিট করতে চান?')) return;
-
-            const res = await fetch('/api/products/' + id, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            const data = await res.json();
-            if (data.success) {
-                loadAdminProducts();
-            } else {
-                alert(data.message || 'পণ্য ডিলিট করা যায়নি!');
-            }
-        }
+        async function deleteProduct(id) { if (confirm('ডিলিট করবেন?') && (await (await fetch('/api/products/' + id, { method: 'DELETE', headers: getAuthHeaders() })).json()).success) loadAdminProducts(); }
 
         function updateDashboardStats(orders) {
             const list = Array.isArray(orders) ? orders : [];
-            const total = list.length;
-            const pending = list.filter(function(o) { return (o.status || 'Pending') === 'Pending'; }).length;
-            const deliveredList = list.filter(function(o) { return o.status === 'Delivered'; });
-            const rejected = list.filter(function(o) { return o.status === 'Rejected'; }).length;
-            const totalSales = deliveredList.reduce(function(sum, o) {
-                return sum + Number(o.total !== undefined ? o.total : (o.price || 0));
-            }, 0);
-
-            document.getElementById('statTotalOrders').innerText = total;
-            document.getElementById('statPendingOrders').innerText = pending;
-            document.getElementById('statDeliveredOrders').innerText = deliveredList.length;
-            document.getElementById('statRejectedOrders').innerText = rejected;
-            document.getElementById('statTotalSales').innerText = '৳ ' + totalSales;
+            document.getElementById('statTotalOrders').innerText = list.length;
+            document.getElementById('statPendingOrders').innerText = list.filter(o => (o.status || 'Pending') === 'Pending').length;
+            const deliv = list.filter(o => o.status === 'Delivered');
+            document.getElementById('statDeliveredOrders').innerText = deliv.length;
+            document.getElementById('statRejectedOrders').innerText = list.filter(o => o.status === 'Rejected').length;
+            document.getElementById('statTotalSales').innerText = '৳ ' + deliv.reduce((s, o) => s + Number(o.total ?? o.price ?? 0), 0);
         }
-
-        function onOrderStatusSelectChange(orderId) {
-            const sel = document.getElementById('statusSelect-' + orderId);
-            const reasonBox = document.getElementById('rejectReasonBox-' + orderId);
-            if (!sel || !reasonBox) return;
-            reasonBox.style.display = sel.value === 'Rejected' ? 'block' : 'none';
-        }
-
-        function clearOrderSearch() {
-            document.getElementById('orderSearchInput').value = '';
-            loadOrders();
-        }
+        function onOrderStatusSelectChange(id) { document.getElementById('rejectReasonBox-' + id).style.display = document.getElementById('statusSelect-' + id).value === 'Rejected' ? 'block' : 'none'; }
+        function clearOrderSearch() { document.getElementById('orderSearchInput').value = ''; loadOrders(); }
 
         async function loadOrders() {
             const q = document.getElementById('orderSearchInput').value.trim();
-            const url = q ? '/api/orders?q=' + encodeURIComponent(q) : '/api/orders';
-            const res = await fetch(url, {
-                headers: getAuthHeaders()
-            });
-            const orders = await res.json();
+            const orders = await (await fetch(q ? '/api/orders?q=' + encodeURIComponent(q) : '/api/orders', { headers: getAuthHeaders() })).json();
+            if (!q) { allOrdersCache = Array.isArray(orders) ? orders : []; updateDashboardStats(allOrdersCache); }
+            else if (!allOrdersCache.length) { allOrdersCache = await (await fetch('/api/orders', { headers: getAuthHeaders() })).json(); updateDashboardStats(allOrdersCache); }
             const tbody = document.getElementById('adminOrderList');
-
-            if (!q) {
-                allOrdersCache = Array.isArray(orders) ? orders : [];
-                updateDashboardStats(allOrdersCache);
-            } else if (allOrdersCache.length === 0) {
-                const allRes = await fetch('/api/orders', { headers: getAuthHeaders() });
-                const allData = await allRes.json();
-                allOrdersCache = Array.isArray(allData) ? allData : [];
-                updateDashboardStats(allOrdersCache);
-            }
-
-            if (!Array.isArray(orders) || orders.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">কোনো অর্ডার পাওয়া যায়নি</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = orders.map(function(o) {
-                const st = o.status || 'Pending';
-                const qty = o.quantity || 1;
-                const totalPayable = (o.total !== undefined ? o.total : (o.price || 0));
-                const dCharge = (o.deliveryCharge !== undefined ? o.deliveryCharge : 0);
-                const trackId = o.trackingId || ('#' + o.id.slice(-6));
-                const payDetails = o.paymentMethod !== 'Cash on Delivery'
-                    ? '<small>নম্বর: ' + (o.senderNumber || '') + '<br>TrxID: <b>' + (o.trxId || '') + '</b></small>'
-                    : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>';
-
-                const showReasonInput = st === 'Rejected';
-                const reasonText = o.rejectReason || '';
-
-                return '<tr>' +
-                    '<td>' +
-                        '<span class="track-code-pill">' + trackId + '</span><br>' +
-                        '<small>' + o.date + '</small>' +
-                    '</td>' +
-                    '<td>' +
-                        '<strong>' + o.customerName + '</strong><br>' +
-                        'ফোন: <a href="tel:' + o.customerPhone + '">' + o.customerPhone + '</a><br>' +
-                        '<small style="color:#475569;">' + o.address + '</small>' +
-                    '</td>' +
-                    '<td>' +
-                        '<strong>' + o.productName + '</strong><br>' +
-                        '<small>পরিমাণ: <b>' + qty + '</b> টি | ডেলিভারি: <b>৳ ' + dCharge + '</b></small><br>' +
-                        '<span style="color:#f97316; font-weight:700;">মোট: ৳ ' + totalPayable + '</span>' +
-                    '</td>' +
-                    '<td><strong>' + o.paymentMethod + '</strong><br>' + payDetails + '</td>' +
-                    '<td>' +
-                        '<span class="status-badge st-' + st + '">' + st + '</span>' +
-                        (reasonText ? '<div style="font-size:11px; color:#b91c1c; margin-bottom:6px;">কারণ: ' + reasonText + '</div>' : '') +
-                        '<div class="status-update-row">' +
-                            '<select id="statusSelect-' + o.id + '" onchange="onOrderStatusSelectChange(\'' + o.id + '\')">' +
-                                '<option value="Pending"' + (st === 'Pending' ? ' selected' : '') + '>Pending</option>' +
-                                '<option value="Delivered"' + (st === 'Delivered' ? ' selected' : '') + '>Delivered</option>' +
-                                '<option value="Rejected"' + (st === 'Rejected' ? ' selected' : '') + '>Rejected</option>' +
-                            '</select>' +
-                            '<button type="button" class="btn-status-save" onclick="updateOrderStatus(\'' + o.id + '\')">আপডেট</button>' +
-                        '</div>' +
-                        '<div id="rejectReasonBox-' + o.id + '" style="display:' + (showReasonInput ? 'block' : 'none') + ';">' +
-                            '<input type="text" class="reject-reason-input" id="rejectReasonInput-' + o.id + '" value="' + reasonText.replace(/"/g, '&quot;') + '" placeholder="কেন Reject করা হলো তার কারণ লিখুন...">' +
-                        '</div>' +
-                        '<button type="button" class="btn-delete" onclick="deleteOrder(\'' + o.id + '\')">মুছুন</button>' +
-                    '</td>' +
-                '</tr>';
-            }).join('');
+            tbody.innerHTML = Array.isArray(orders) && orders.length ? orders.map(o => {
+                const st = o.status || 'Pending', trackId = o.trackingId || ('#' + o.id.slice(-6)), reason = o.rejectReason || '';
+                const pay = o.paymentMethod !== 'Cash on Delivery' ? `<small>নম্বর: ${o.senderNumber || ''}<br>TrxID: <b>${o.trxId || ''}</b></small>` : '<small>পণ্য হাতে পেয়ে পেমেন্ট</small>';
+                return `<tr><td><span class="track-code-pill">${trackId}</span><br><small>${o.date}</small></td><td><strong>${o.customerName}</strong><br>ফোন: <a href="tel:${o.customerPhone}">${o.customerPhone}</a><br><small style="color:#475569;">${o.address}</small></td><td><strong>${o.productName}</strong><br><small>পরিমাণ: <b>${o.quantity || 1}</b> টি | ডেলিভারি: <b>৳ ${o.deliveryCharge || 0}</b></small><br><span style="color:#f97316;font-weight:700;">মোট: ৳ ${o.total ?? o.price ?? 0}</span></td><td><strong>${o.paymentMethod}</strong><br>${pay}</td><td><span class="status-badge st-${st}">${st}</span>${reason ? `<div style="font-size:11px;color:#b91c1c;margin-bottom:6px;">কারণ: ${reason}</div>` : ''}<div class="status-update-row"><select id="statusSelect-${o.id}" onchange="onOrderStatusSelectChange('${o.id}')"><option value="Pending" ${st === 'Pending' ? 'selected' : ''}>Pending</option><option value="Delivered" ${st === 'Delivered' ? 'selected' : ''}>Delivered</option><option value="Rejected" ${st === 'Rejected' ? 'selected' : ''}>Rejected</option></select><button type="button" class="btn-status-save" onclick="updateOrderStatus('${o.id}')">আপডেট</button></div><div id="rejectReasonBox-${o.id}" style="display:${st === 'Rejected' ? 'block' : 'none'};"><input type="text" class="reject-reason-input" id="rejectReasonInput-${o.id}" value="${reason.replace(/"/g, '&quot;')}" placeholder="Reject করার কারণ..."></div><button type="button" class="btn-delete" onclick="deleteOrder('${o.id}')">মুছুন</button></td></tr>`;
+            }).join('') : '<tr><td colspan="5" style="text-align:center;padding:20px;">কোনো অর্ডার পাওয়া যায়নি</td></tr>';
         }
-
         async function updateOrderStatus(orderId) {
-            const selectEl = document.getElementById('statusSelect-' + orderId);
-            if (!selectEl) return;
-            const nextStatus = selectEl.value;
-            const reasonInput = document.getElementById('rejectReasonInput-' + orderId);
-            const rejectReason = reasonInput ? reasonInput.value.trim() : '';
-
-            if (nextStatus === 'Rejected' && !rejectReason) {
-                alert('অর্ডার Reject করার কারণ/কমেন্ট লিখুন, যাতে কাস্টমার জানতে পারে!');
-                if (reasonInput) reasonInput.focus();
-                return;
-            }
-
-            const res = await fetch('/api/orders/' + orderId + '/status', {
-                method: 'PATCH',
-                headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({
-                    status: nextStatus,
-                    rejectReason: nextStatus === 'Rejected' ? rejectReason : ''
-                })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('অর্ডার স্ট্যাটাস "' + nextStatus + '" আপডেট হয়েছে!');
-                allOrdersCache = [];
-                loadOrders();
-            } else {
-                alert(data.message || 'স্ট্যাটাস আপডেট করা যায়নি!');
-            }
+            const nextStatus = document.getElementById('statusSelect-' + orderId).value;
+            const rejectReason = (document.getElementById('rejectReasonInput-' + orderId)?.value || '').trim();
+            if (nextStatus === 'Rejected' && !rejectReason) return alert('Reject করার কারণ লিখুন!');
+            const data = await (await fetch('/api/orders/' + orderId + '/status', { method: 'PATCH', headers: getAuthHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ status: nextStatus, rejectReason: nextStatus === 'Rejected' ? rejectReason : '' }) })).json();
+            if (data.success) { alert('আপডেট হয়েছে!'); allOrdersCache = []; loadOrders(); }
         }
-
-        async function deleteOrder(id) {
-            if (!confirm('এই অর্ডারটি তালিকা থেকে মুছে ফেলবেন?')) return;
-            await fetch('/api/orders/' + id, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            allOrdersCache = [];
-            loadOrders();
-        }
+        async function deleteOrder(id) { if (confirm('মুছে ফেলবেন?')) { await fetch('/api/orders/' + id, { method: 'DELETE', headers: getAuthHeaders() }); allOrdersCache = []; loadOrders(); } }
 
         function initAdminDashboard() {
-            loadSettingsData();
-            loadAdminAds();
-            loadAdminProducts();
-            loadOrders();
+            openAdminPanel(sessionStorage.getItem('gc_admin_panel') || 'panel-orders');
+            loadSettingsData(); loadAdminAds(); loadAdminProducts(); loadOrders();
         }
-
         initAdminDashboard();
     </script>
 </body>
